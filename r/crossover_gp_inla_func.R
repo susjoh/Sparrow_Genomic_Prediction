@@ -1351,7 +1351,7 @@ plot_lines_posterior <- function(df,
                                  data = NULL,
                                  n_bins = 25,
                                  bs = 11,
-                                 lw = 1,
+                                 lw = 0.8,
                                  leg.x = 0.9) {
 
   if (!is.null(data)) {
@@ -1430,6 +1430,8 @@ plot_lines_posterior <- function(df,
       geom_ribbon(aes(ymin = 0, ymax = hist_height),
                   alpha = 0.25,
                   fill = "red") +
+      # If using this again: fix that, avoid that this scale_y_continuous
+      # overwrites the above
       scale_y_continuous(
         name = ylab,
         # Add a second y-axis
@@ -2913,7 +2915,7 @@ layout_2x2_fig <- function(p1, p2, p3, p4, tit_str,
     theme(plot.tag.position = c(0.01, 0.94),
           legend.position   = "right",
           plot.tag.location = "panel",
-          plot.tag = element_text(size = 12,
+          plot.tag = element_text(size = 10,
                                   face = "bold",
                                   hjust = 0,
                                   vjust = -0.15),
@@ -2956,7 +2958,7 @@ layout_3x2_fig <- function(p1, p2, p3, p4, p5, p6, tit_str,
     theme(plot.tag.position = c(0.01, 0.94),
           legend.position   = "right",
           plot.tag.location = "panel",
-          plot.tag = element_text(size = 12,
+          plot.tag = element_text(size = 10,
                                   face = "bold",
                                   hjust = 0,
                                   vjust = -0.15),
