@@ -313,8 +313,8 @@ fitmod_map <- tar_map(
     pattern = map(co_gp_cv, cv_test_sets)
   ),
   tar_target(
-    co_gp_cv_mean_acc,
-    co_gp_cv_acc %>% as.data.frame() %>% t() %>% apply(2, mean),
+    co_gp_cv_df,
+    co_gp_cv_acc %>% as.data.frame() %>% t(),
     deployment = "main"
   ),
   ########## (P)GV-F ##########
@@ -1436,15 +1436,6 @@ sex_map <- tar_map(
                     test_set = cv_test_sets,
                     sex_lc = sex_lc),
     pattern = map(cv_test_sets)
-  ),
-  tar_combine(
-    co_gp_cv_mean_acc_fitmod,
-    fitmod_map[["co_gp_cv_mean_acc"]],
-    command = dplyr::bind_rows(!!!.x, .id = "fitmod") %>%
-      dplyr::mutate(fitmod = gsub(pattern = "co_gp_cv_mean_acc_",
-                                  replacement = "",
-                                  x = fitmod)),
-    deployment = "main"
   )
 )
 
@@ -2018,15 +2009,6 @@ list(
                 device = "png"),
     format = "file"
   ),
-  tar_combine(
-    co_gp_cv_mean_acc_fitmod_sex,
-    sex_map[["co_gp_cv_mean_acc_fitmod"]],
-    command = dplyr::bind_rows(!!!.x, .id = "sex") %>%
-      dplyr::mutate(sex = gsub(pattern = "co_gp_cv_mean_acc_fitmod_",
-                               replacement = "",
-                               x = sex)),
-    deployment = "main"
-  ),
   ############################## Permutation models ############################
   tar_target(
     perm_idx, # Indices of permutation branching
@@ -2112,6 +2094,41 @@ list(
                 plot = fitness_desc_plot,
                 width = 6.14,
                 height = 9.824,
+                device = "png"),
+    format = "file",
+    deployment = "main"
+  ),
+  ####### GP acc figure
+  tar_target(
+    cv_acc_df,
+    # merge em
+    rbind(co_gp_cv_df_ars_adult_f,
+          co_gp_cv_df_surv_adult_f,
+          co_gp_cv_df_n2_f,
+          co_gp_cv_df_ars_parent_f,
+          co_gp_cv_df_surv_parent_f,
+          co_gp_cv_df_nest_f,
+          co_gp_cv_df_ars_adult_m,
+          co_gp_cv_df_surv_adult_m,
+          co_gp_cv_df_n2_m,
+          co_gp_cv_df_ars_parent_m,
+          co_gp_cv_df_surv_parent_m,
+          co_gp_cv_df_nest_m) %>%
+      as.data.frame() %>%
+      mutate(sex = ifelse(grepl(x = rownames(.), pattern = "_f_"), "f", "m")),
+    deployment = "main"
+  ),
+  tar_target(
+    cv_acc_fig,
+    make_cv_acc_fig(dat = cv_acc_df),
+    deployment = "main"
+  ),
+  tar_target(
+    cv_acc_fig_png,
+    ggsave_path("figs/cv_acc_fig.png",
+                plot = cv_acc_fig,
+                width = 6.14,
+                height = 4,
                 device = "png"),
     format = "file",
     deployment = "main"

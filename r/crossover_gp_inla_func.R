@@ -3001,7 +3001,7 @@ make_num_co_plot <- function(dat_file) {
     coord_cartesian(xlim = xlims) +
     theme_minimal(base_size = 13) +
     scale_color_manual(labels = c("F" = "Female", "M" = "Male"),
-                        values = c("F" = "#998ec3", "M" = "#f1a340")) +
+                       values = c("F" = "#998ec3", "M" = "#f1a340")) +
     theme(panel.border = element_rect(fill = NA),
           panel.grid = element_blank())
 
@@ -3090,4 +3090,22 @@ make_fitness_desc_plot <- function(dat_ad_file, dat_n_file) {
   p1 + p2 + p3 + plot_layout(design = layout, guides = "collect") &
     theme(legend.box.background = element_rect(colour = "black",
                                                fill = NA))
+}
+
+make_cv_acc_fig <- function(dat) {
+
+  pl <- ggplot(data = dat, aes(y = acc,  x = sex)) +
+    geom_boxplot(aes(fill = sex),
+                 width = 0.25,
+                 outlier.shape = NA) +
+    geom_jitter(width = 0.1, size = 1) +
+    theme_minimal(base_size = 8) +
+    theme(panel.grid.major.x = element_blank(),
+          panel.grid.minor.y = element_blank(),
+          panel.border = element_rect(fill = NA)) +
+    labs(x = "Sex", y = "GP accuracy") +
+    scale_fill_manual(values = c("f" = "#998ec3", "m" = "#f1a340"),
+                      guide = "none") +
+    scale_x_discrete(labels = c("f" = "Female", "m" = "Male"))
+
 }
