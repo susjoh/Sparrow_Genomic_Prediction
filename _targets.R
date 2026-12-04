@@ -15,17 +15,17 @@ controller_local <- crew_controller_local(name = "my_local_controller",
 
 controller_slurm <- crew_controller_slurm(
   name = "my_slurm_controller",
-  workers = 40,
+  workers = 133,
   seconds_idle = 120,
-  tasks_max = 10,
+  tasks_max = 1,
   options_cluster = crew_options_slurm(
     script_lines = paste("#SBATCH --account=share-nv-bio \n module load",
                          "R/4.4.2-gfbf-2024a R-bundle-CRAN/2024.11-foss-2024a",
                          "CMake/3.29.3-GCCcore-13.3.0"),
     log_output = "Jobs/%A_%a.log",
     memory_gigabytes_per_cpu = 6,
-    cpus_per_task = 16,
-    time_minutes = 30 * 1 * 1, # minutes * hours * days
+    cpus_per_task = 15,
+    time_minutes = 60 * 12 * 1, # minutes * hours * days
     partition = "CPUQ",
     verbose = TRUE)
 )
