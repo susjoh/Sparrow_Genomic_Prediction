@@ -3099,7 +3099,7 @@ make_cv_acc_fig <- function(dat) {
                  width = 0.25,
                  outlier.shape = NA) +
     geom_jitter(width = 0.1, size = 1) +
-    theme_minimal(base_size = 8) +
+    theme_minimal(base_size = 13) +
     theme(panel.grid.major.x = element_blank(),
           panel.grid.minor.y = element_blank(),
           panel.border = element_rect(fill = NA)) +
