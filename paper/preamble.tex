@@ -7,9 +7,9 @@
 \usepackage{csquotes,xpatch}
 \usepackage{fancyhdr,lipsum}
 \usepackage{amsmath}
-\usepackage{amsfonts}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{amsfonts}
 \usepackage[normalem]{ulem}
 \usepackage[color=blue!30!white,textsize=small,textwidth=30mm]{todonotes}
 \usepackage[left=2cm,top=2cm,right=3.5cm,bottom=2cm,bindingoffset=0.5cm]{geometry}
@@ -68,13 +68,12 @@
 %\uspunctuation
 
 %%%% Custom commands
-\newcommand{\E}{\mathsf{E}}
-\newcommand{\Prob}{\mathsf{P}}
-\newcommand{\Var}{\mathsf{Var}}
-\newcommand{\Cov}{\mathsf{Cov}}
-\newcommand{\Corr}{\mathsf{Corr}}
-\newcommand\given[1][]{\:#1\vert\:}
-\newcommand{\N}[2]{\mathsf{N}\left(#1, #2\right)}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Prob}{P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\newcommand{\N}[2]{\mathcal{N}\left(#1,\, #2\right)}
 \newcommand*\diff{\mathop{}\!\mathrm{d}}
 \newcommand{\ie}{\emph{i.e.}}
 \newcommand{\eg}{\emph{e.g.}}
