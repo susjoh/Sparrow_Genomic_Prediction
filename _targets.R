@@ -232,12 +232,6 @@ values_fitmod <- tibble(
                      "r/parent_surv_covmat.stan",
                      "r/nestling_surv_covmat.stan",
                      "r/n2.stan"),
-  stan_file_name_co_n = c("r/zinf_ars_co_n.stan",
-                          "r/adult_surv_co_n.stan",
-                          "r/parent_zinf_ars_co_n.stan",
-                          "r/parent_surv_co_n.stan",
-                          "r/nestling_surv_co_n.stan",
-                          "r/n2_co_n.stan"),
   pred_marg_func = rlang::syms(c("make_zip_preds_and_marg",
                                  "make_logit_preds_and_marg",
                                  "make_zip_preds_and_marg",
@@ -768,92 +762,6 @@ fitmod_map <- tar_map(
                 height = 6.14,
                 device = "png"),
     format = "file"
-  ),
-  ########## co_n models ##########
-  tar_target(
-    stan_file_co_n,
-    stan_file_name_co_n,
-    format = "file",
-    deployment = "main"
-  ),
-  tar_target(
-    stan_model_co_n,
-    stan(file = stan_file_co_n,
-         data = c(stan_data, list(Y = getElement(stan_data, y_col))),
-         iter = 1.92e6,
-         warmup = 3.2e5,
-         chains = 16,
-         cores = 16,
-         # Remove random effects in zero-inflation component
-         pars = c(stan_pars, "beta_co_n", "beta_co_n_std"),
-         control = list(adapt_delta = 0.96),
-         model_name = paste0("stan_", mod, "_", sex_lc, "_co_n"),
-         thin = 6.4e3) # to keep final object reasonably small
-  ),
-  tar_target(
-    stan_samps_co_n,
-    get_samps(model = stan_model_co_n,
-              pars = c(stan_pars, "beta_co_n", "beta_co_n_std"))
-  ),
-  tar_target(
-    stan_post_stats_co_n,
-    summary(stan_model_co_n)$summary
-  ),
-  tar_target(
-    stan_bv_pred_marg_co_n,
-    pred_marg_func(samp = stan_samps_co_n,
-                   data = fitness_data,
-                   pred_info = list(coef_name = c("alpha",
-                                                  "beta_bv",
-                                                  "beta_bv2",
-                                                  "beta_age_q1",
-                                                  "beta_age_q2",
-                                                  "beta_f",
-                                                  "beta_co_n"),
-                                    action = list(avg_fun_alpha,
-                                                  pred_fun_bv,
-                                                  pred_fun_bv2,
-                                                  avg_fun_age_q1,
-                                                  avg_fun_age_q2,
-                                                  avg_fun_f,
-                                                  avg_fun_co_n),
-                                    x_axis_fun = x_axis_fun_bv,
-                                    marg_eff_fun = marg_eff_fun_bv))
-  ),
-  tar_target(
-    stan_bv_pred_plot_co_n,
-    plot_lines_posterior(df = getElement(stan_bv_pred_marg_co_n, "df_pred"),
-                         xlab = paste0(xlab_start, "enetic value for ACC"),
-                         ylab = paste0("Predicted ", trait),
-                         title = "")
-  ),
-  tar_target(
-    stan_co_n_pred_marg_co_n,
-    pred_marg_func(samp = stan_samps_co_n,
-                   data = fitness_data,
-                   pred_info = list(coef_name = c("alpha",
-                                                  "beta_bv",
-                                                  "beta_bv2",
-                                                  "beta_age_q1",
-                                                  "beta_age_q2",
-                                                  "beta_f",
-                                                  "beta_co_n"),
-                                    action = list(avg_fun_alpha,
-                                                  avg_fun_bv,
-                                                  avg_fun_bv2,
-                                                  avg_fun_age_q1,
-                                                  avg_fun_age_q2,
-                                                  avg_fun_f,
-                                                  pred_fun_co_n),
-                                    x_axis_fun = x_axis_fun_co_n,
-                                    marg_eff_fun = marg_eff_fun_co_n))
-  ),
-  tar_target(
-    stan_co_n_pred_plot_co_n,
-    plot_lines_posterior(df = getElement(stan_co_n_pred_marg_co_n, "df_pred"),
-                         xlab = "Number of ACC measurements",
-                         ylab = paste0("Predicted ", trait),
-                         title = "")
   )
 )
 
