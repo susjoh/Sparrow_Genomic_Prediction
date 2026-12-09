@@ -1707,6 +1707,12 @@ co_gp_cv_df_surv_adult_m|stem|0d1bc6e0323540b8|305d92ebeb57ce54|4054f8e0b257e664
 co_gp_cv_df_ars_parent_m|stem|672c1b5e11e53974|ea3a9f9ebf70ce97|94e6d5244f1ce6a6|1039960708||t20791.6964699074s|s503b|503|qs|local|list|||0.001||
 co_gp_cv_df_n2_m|stem|1aa40bde3378c891|78daf1b2715747e5|76fef420cf98580e|-759918217||t20791.6964814815s|s495b|495|qs|local|list|||0.002||
 cv_acc_df|stem|30b0d7cbd93a5355|42baedb55892b8b6|34332a2bd106d719|-1127549257||t20791.7165972222s|s3804b|3804|qs|local|list|||0.005||
+cv_acc_fig|stem|7a35c1ed67e3186e|f23f72c0a4b517d6|929a2f61498b0404|861560219||t20791.7401273148s|s569851b|569851|qs|local|list|||0.046||
+cv_acc_fig_png|stem|79c133e9938ca0da|6b5c4fde93257b36|bb4731e7d9ff812e|1388168532|figs/cv_acc_fig.png|t20791.7401388889s|s74159b|74159|file|local|list|||0.232||
+stan_gvf_bv_plot_cc_3x2|stem|9b226fa2d44f39a5|71e3238e33794351|26beb067b38d10a9|622379334||t20794.3681828704s|s295695816b|295695816|qs|local|list|||0.12||
+stan_gvf_bv_plot_cc_3x2_png|stem|c5ff9388847b1a85|fb18df177b24d3c3|df127911e2cd02a0|416203415|figs/stan_gvf_bv_plot_cc_3x2.png|t20794.3686226852s|s1235900b|1235900|file|local|list|||31.469||
+stan_gvf_bv_out_vs_in_plot_cc_2x2|stem|028d15ff8961a708|7b6e79cf0001ad18|41b9aa4a353b01de|-227893742||t20794.3736342593s|s68550750b|68550750|qs|local|list|||0.077||
+stan_gvf_bv_plot_cc_2x2|stem|3f4297a84a0cdadd|1bc0927b042678aa|f780f289a1ed14d7|1278448664||t20794.3737152778s|s201743633b|201743633|qs|local|list|||0.095||
 avg_fun_hatch_doy2|function|8c3b6293df115314
 plot_lines_posterior|function|1790bf136ef5585a
 marg_eff_fun_co_count_sire|function|a9dc93748eee6cbe
@@ -1780,7 +1786,7 @@ make_sim_surv_adult|function|6762689af9fd7125
 make_cv_test_sets|function|b3037abec3270df7
 make_sim_surv_parent|function|4832a331348dc755
 pred_fun_co_count_sire2|function|3c03237e526a6fdc
-controller_slurm|object|e4e5ac6c9497e32d
+controller_slurm|object|5977e31aa14a8517
 make_data_nest|function|63256627034df036
 eval_func_ars|function|76a9d82a18497866
 avg_fun_hatch_doy|function|3f5b59aad31e7da5
@@ -1818,7 +1824,7 @@ avg_fun_co_count_sire2|function|fd09c1875b2e1926
 dirfit_func_parsum_ars|function|ad46336b11b7fbd5
 marg_eff_fun_hatch_doy|function|a566f2c699a0543e
 cv_acc_fun|function|5159f9a2ed2b3f64
-controller_local|object|e472132dd4f0ea9b
+controller_local|object|453feac19092866f
 eval_func_as|function|c42f83e5e7b986e9
 make_gp_data_parent|function|9e57434a8f6df9ee
 plot_fixed_eff_coefs|function|e781ee47225ee00d
@@ -1844,5 +1850,5 @@ ppc_ars|function|ee9545a2cce919b1
 run_gp|function|f9b6ea8a4092641f
 run_gp_pois|function|a078f91a44097daf
 run_gp_cv|function|ebdbd407a6c1c903
-cv_acc_fig|stem|7a35c1ed67e3186e|f23f72c0a4b517d6|929a2f61498b0404|861560219||t20791.7401273148s|s569851b|569851|qs|local|list|||0.046||
-cv_acc_fig_png|stem|79c133e9938ca0da|6b5c4fde93257b36|bb4731e7d9ff812e|1388168532|figs/cv_acc_fig.png|t20791.7401388889s|s74159b|74159|file|local|list|||0.232||
+stan_gvf_bv_out_vs_in_plot_cc_2x2_png|stem|208ad287472b9927|2a78565389e8a347|d5a532cc915a319e|-575811891|figs/stan_gvf_bv_out_vs_in_plot_cc_2x2.png|t20794.3813078704s|s191836b|191836|file|local|list|||1.051||
+stan_gvf_bv_plot_cc_2x2_png|stem|7717c241238e11b0|230801d1d174da93|a60d661911edef0b|1916223592|figs/stan_gvf_bv_plot_cc_2x2.png|t20794.3815972222s|s773559b|773559|file|local|list|||21.364||

@@ -17,15 +17,15 @@ controller_slurm <- crew_controller_slurm(
   name = "my_slurm_controller",
   workers = 133,
   seconds_idle = 120,
-  tasks_max = 1,
+  tasks_max = 10,
   options_cluster = crew_options_slurm(
     script_lines = paste("#SBATCH --account=share-nv-bio \n module load",
                          "R/4.4.2-gfbf-2024a R-bundle-CRAN/2024.11-foss-2024a",
                          "CMake/3.29.3-GCCcore-13.3.0"),
     log_output = "Jobs/%A_%a.log",
     memory_gigabytes_per_cpu = 6,
-    cpus_per_task = 15,
-    time_minutes = 60 * 12 * 1, # minutes * hours * days
+    cpus_per_task = 8,
+    time_minutes = 10 * 1 * 1, # minutes * hours * days
     partition = "CPUQ",
     verbose = TRUE)
 )
@@ -2098,7 +2098,7 @@ list(
     format = "file",
     deployment = "main"
   ),
-  ####### GP acc figure
+  ####### GP acc figure #################
   tar_target(
     cv_acc_df,
     # merge em
@@ -2132,5 +2132,41 @@ list(
                 device = "png"),
     format = "file",
     deployment = "main"
+  ),
+  ########### Complete-case figs ############
+  tar_target(
+    stan_gvf_bv_plot_cc_2x2,
+    layout_2x2_fig(p1 = stan_bv_pred_plot_cc_ars_adult_f,
+                   p2 = stan_bv_pred_plot_cc_ars_adult_m,
+                   p3 = stan_bv_pred_plot_cc_surv_adult_f,
+                   p4 = stan_bv_pred_plot_cc_surv_adult_m,
+                   # Nestling does not make sense for complete-case GV-F (all 1)
+                   tit_str = "GV-F models (complete case)")
+  ),
+  tar_target(
+    stan_gvf_bv_plot_cc_2x2_png,
+    ggsave_path("figs/stan_gvf_bv_plot_cc_2x2.png",
+                plot = stan_gvf_bv_plot_cc_2x2,
+                width = 6.14,
+                height = 5.32,
+                device = "png"),
+    format = "file"
+  ),
+  tar_target(
+    stan_gvf_bv_out_vs_in_plot_cc_2x2,
+    layout_2x2_fig(p1 = stan_bv_out_vs_in_plot_cc_ars_adult_f,
+                   p2 = stan_bv_out_vs_in_plot_cc_ars_adult_m,
+                   p3 = stan_bv_out_vs_in_plot_cc_surv_adult_f,
+                   p4 = stan_bv_out_vs_in_plot_cc_surv_adult_m,
+                   tit_str = "GV-F models (complete-case)")
+  ),
+  tar_target(
+    stan_gvf_bv_out_vs_in_plot_cc_2x2_png,
+    ggsave_path("figs/stan_gvf_bv_out_vs_in_plot_cc_2x2.png",
+                plot = stan_gvf_bv_out_vs_in_plot_cc_2x2,
+                width = 6.14,
+                height = 5.32,
+                device = "png"),
+    format = "file"
   )
 )
