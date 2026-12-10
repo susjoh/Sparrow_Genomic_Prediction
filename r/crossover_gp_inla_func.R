@@ -2955,7 +2955,7 @@ layout_3x2_fig <- function(p1, p2, p3, p4, p5, p6, tit_str,
                 axis_titles = "collect") +
     plot_annotation(title = tit_str,
                     tag_levels = list(c("", "", labs))) &
-    theme(plot.tag.position = c(0.01, 0.94),
+    theme(plot.tag.position = c(0.01, 0.93),
           legend.position   = "right",
           plot.tag.location = "panel",
           plot.tag = element_text(size = 10,

@@ -2168,5 +2168,65 @@ list(
                 height = 5.32,
                 device = "png"),
     format = "file"
+  ),
+  ######## Main MS/PS figure
+  tar_target(
+    main_mp_ps_fig,
+    (dirfit_co_count_sire_pred_plot_ars_m +
+       ylab("Predicted male ARS") +
+       xlab("Sire gamete ACC") +
+       theme(legend.position = "none")) +
+      (dirfit_co_count_dam_pred_plot_ars_m +
+         ylab("Predicted male ARS") +
+         xlab("Dam gamete ACC") +
+         guides(color = guide_legend(
+           title = NULL,
+           override.aes = list(
+             # Match transparency for samples, full for others
+             alpha = c(1, 1, 0.1),
+             # Make legend dashed looked like in plot
+             linewidth = 0.8 * c(0.5, 1, 0.5))),
+           linetype = guide_legend(
+             title = NULL,
+             override.aes = list(
+               # Correct dashing in legend
+               linetype = c("dashed", "solid", "solid")))) +
+         theme(
+           legend.position             = "inside",
+           legend.position.inside      = c(0.25, 0.998),
+           legend.justification.inside = c(0, 1),
+           legend.text  = element_text(size = 6),
+           legend.title = element_text(size = 7, margin = margin(b = 1)),
+           legend.key.size      = unit(1.2, "lines"),
+           legend.key.height    = unit(2.5, "mm"),
+           legend.key.spacing.y = unit(0, "pt"),
+           legend.spacing.y     = unit(0, "pt"),
+           legend.margin     = margin(2, 2, 2, 2),
+           legend.box.margin = margin(0, 0, 0, 0)
+         )) +
+      (dirfit_co_count_parsum_pred_plot_ars_m +
+         ylab("Predicted male ARS") +
+         xlab("Sum of parental gamete ACCs") +
+         theme(legend.position = "none")) +
+      (dirfit_co_count_dam_pred_plot_ns_f +
+         ylab("Predicted female NS") +
+         xlab("Dam gamete ACC") +
+         theme(legend.position = "none")) +
+      plot_annotation(tag_levels=list(LETTERS[1:4])) &
+      theme(plot.tag.position = c(0.01, 0.94),
+            plot.tag.location = "panel",
+            plot.tag = element_text(size = 10,
+                                    face = "bold",
+                                    hjust = 0,
+                                    vjust = -0.15),
+            plot.margin = margin(t = 1, r = 5.5, b = 2, l = 5.5))
+  ),
+  tar_target(
+    main_mp_ps_fig_png,
+    ggsave_path("figs/main_mp_ps_fig.png",
+                plot = main_mp_ps_fig,
+                width = 6.14,
+                height = 5.32,
+                device = "png")
   )
 )
