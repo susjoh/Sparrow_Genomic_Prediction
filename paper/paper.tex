@@ -9,8 +9,7 @@
 
 \subsection*{ESEB Abstract --- to be rewritten}
 
-\subsubsection*{Background}
-Meiotic recombination during gamete formation is a fundamental evolutionary process. It is required to ensure proper chromosome segregation and promotes genetic diversity by shuffling alleles into novel haplotypes. This can create beneficial allele combinations and break up linkage between beneficial and harmful alleles, thereby facilitating adaptive evolution. However, high recombination rates also carry risks, such as introducing mutations at crossover sites, and potentially disrupting favorable allele combinations. Recombination rates could thus affect individual fitness in opposite directions, suggesting a complex relationship with individual fitness.
+% stole first paragraph -> intro
 
 Investigating the impact of recombination rates on fitness is complicated by the fact that identifying crossover positions during meiosis - and thus finding the crossover count - is only possible for individuals with genotyped offspring. This limitation introduces a sampling bias which prevents measuring the recombination rates of individuals that are reproductively unsuccessful, excluding them from potential fitness analyses. Failure to account for these unmeasured individuals could potentially bias analyses of the fitness effects of recombination rates. 
 
@@ -27,49 +26,51 @@ We demonstrate that individual variation in recombination rates influences fitne
 
 \section*{Introduction}
 
-Rationale and background - Susan
+Meiotic recombination during gamete formation is a fundamental evolutionary process.
+During meiosis, each pair of chromosomes a focal individual $i$ inherited from its parents may cross over and recombine at multiple locations.
+Each gamete that $i$ generates, that is, the genetic material passed on to the offspring of $i$, therefore contains a mosaic of the genetic material of $i$'s parents.
+% The gametes represent a sample of meiosis ...
+Recombination is required to ensure proper chromosome segregation, and crossovers (COs) promote genetic diversity by shuffling alleles into novel haplotypes and breaking up linkage between markers.
+However, recombination rates have been found to vary across species and populations, and between sexes \citep{johnston2024understanding}.
+This diversity leads to the basic question of whether recombination rates are under contemporary selection.
 
-Meiosis is important.
-\textbf{Is recombination under contemporary selection?}
-\begin{itemize}
-    \item - A birds own recombination rate will affect its reproductive success \begin{itemize}
-        \item Too few COs could lead to non-disjunction...
-        \item Too many COs could lead to increased mutation and genome instability
-    \end{itemize}
-    \item - A birds own recombination rate will affect the fitness (ARS \& AS) of its offspring \begin{itemize}
-        \item Do they inherit beneficial novel haplotypes?
-        \item Do they inherit more (deleterious) mutations?
-    \end{itemize}
-\end{itemize}
+An individual's own recombination rate, and the resulting autosomal crossover count (ACC) of its gametes, will affect its reproductive success.
+Too few COs could lead to non-disjunction and aneuploidy, while too many COs could increase the risk of lethal mutations and lead to genome instability.
+The ACCs of an individual's gametes will also affect the fitness of its offspring.
+Higher ACCs could lead to offspring inheriting more beneficial or harmful novel haplotypes, and to be more likely to carry mutations (most of which are deleterious).
+ACC could thus affect individual and offspring fitness both positively and negatively, suggesting a complex relationship with individual fitness.
 
-\textbf{Why this is not straightforward to model}.
-Elucidating the fitness consequences of recombination is complicated by sampling challenges.
-\begin{itemize}
-    \item Issue: we cannot directly link recombination rate to individual fitness because it's difficult to measure. \begin{itemize}
-        \item Cytogenetics is too invasive - would have to kill males and also prophase I occurs in developing ovary
-        \item Gamete sequencing is difficult to capture - not possible in females and in males it is extremely difficult to catch adults
-        \item Pedigree methods are amazing but are biased in that you can only measure ACC in successful offspring
-    \end{itemize}
-    \item There is also the issue of how recombination is manifest as a phenotype... \begin{itemize}
-        \item Gametes represent a sample of meiosis
-        \item Individuals with many offspring will have mean values closer to the population mean
-        \item \textbf{So how do we overcome these biases???}
-    \end{itemize}
-\end{itemize}
+Elucidating the relationship between fitness components and ACC is complicated by sampling challenges.
+The challenge is measuring individual ACC in a way that allows us to link it to individual fitness.
+Cytogenetic methods that measure ACC in cells undergoing meiosis are not a feasible alternative, as they would involve killing males, and in females the COs occur already at the embryonic stage \note{(is any of this specific to birds? if so, we have to introduce the house sparrow narrowing earlier)}.
+Another option would be to directly sequence gametes, but this is impossible in females \note{(because ...)}.
+Furthermore, sampling sperm from wild males is invasive and highly challenging, which would severely limit sample sizes.
+Thus, both cytogenetic approaches and direct gametic sequencing are unsuited to linking individual ACCs with individual fitness.
+This leaves pedigree-based methods, which use genotype data from parent-offspring pairs to identify crossover sites.
+These methods are limited by observation and genotyping (\eg, blood sampling) effort.
+However, the resulting sample is inherently biased, since we are only able to measure ACCs for individuals with genotyped offspring.
+Non-breeders, that is, a large part of the low end of the fitness distribution, would thus be systematically unsampled.
+Thus, any analysis linking the estimated ACCs to an individual's own fitness components would suffer from a severe sample bias, while testing associations with early-life (\ie, pre-breeding) survival would be impossible.
 
-\textbf{Genomic prediction could provide a solution}
-\begin{itemize}
-    \item We know recombination is heritable
-    \item We can determine if individual GEBVs are associated with fitness
-    \item But we have to make sure we can still overcome the biases above
-\end{itemize}
+To deal with this sample bias, we propose a novel use of genomic prediction (GP) as a tool to impute missing data. 
+GP allows us to predict genetic values for heritable traits in non-phenotyped, but genotyped, individuals based on genetic similarity to a training set of phenotyped \textit{and} genotyped individuals.
+GP also estimates the genetic values for the phenotyped individuals, with high precision.
+Recombination rates are known to be heritable \note{(cite)}, meaning that we can predict genetic values for ACC in every genotyped individual by training a GP model on a set of genotyped individuals phenotyped for ACC.
+Because a given ACC measurement corresponds to a genotyped parent-offspring pair, each parent can be associated with several ACC values.
+Each of these ACCs can be viewed as a repeated measurement of the same quantity, which depends on the parent's underlying recombination rate.
+The genetic values from the GP reflect said underlying recombination rate.
+Relating fitness to the predicted genetic values for ACC (which we label gACC) alleviates the sample bias that would have occurred had we instead related fitness to the unevenly sampled ACC phenotypes.
+Note that our GP approach necessitates propagation of the uncertainty from the GP models into the fitness models.
 
-\textbf{House sparrow as a system}
-\begin{itemize}
-    \item Well characterized recombination in 1000s of IDs
-    \item Fitness data
-    \item Recombination is heritable and polygenic and different in sexes
-\end{itemize}
+Here, we investigated the relationship between recombination and fitness components in a metapopulation of house sparrows in the Helgeland archipelago, Northern Norway.
+\citet{mcauley2024genetic} previously performed quantitative genetic analyses of ACC in the metapopulation.
+Sex-specific ACC was found to be highly polygenic and heritable ($h^2=0.23$ in females, $h^2=0.11$ in males), and to have different genetic bases in the sexes (the cross-sex genetic correlation was $0.29$).
+We used the methodology of \citet{mcauley2024genetic} to obtain ACC measurements for $>2\ 000$ individuals, and related these to fitness components in two main types.
+In the first type of analysis, we directly related sex-specific ACC in the gametes that were passed on to (\ie, created) a focal individual to that individual's annual reproductive success (ARS), annual survival (AS), and nestling survival (NS).
+This approach allowed us to investigate how the ACC in a gamete affected the offspring's fitness.
+In the second type of analysis, we first used GP to predict gACC in every individual with fitness data, but without genotyped offspring.
+Next, we used gACC as a stand-in for an individual's recombination rate, and related gACC to ARS, AS, and NS while accounting for the uncertainty in the GP models.
+The second type of analyses thus explored how an individual's recombination rate, as measured by gACC, related to that individual's fitness.
 
 \section*{Methods}
 
@@ -86,11 +87,10 @@ A 25 $\mu$L blood sample was taken from the brachial vein of each sparrow at fir
 The blood samples were the source for DNA used to generate single-nucleotide polymorphism (SNP) genotype data with an Axiom 200K SNP array \citep{lundregan2018inferences, niskanen2020consistent}, or a cross-compatible Axiom 70K SNP array containing a subset of the 200K array markers \citep{burnett2026snps}.
 The SNP data set and ecological data were used to generate a genetic pedigree containing over $10\ 000$ individuals, as well as $F_\text{ROH}$ inbreeding coefficients for each individual \citep[see][for details]{burnett2026snps}.
 
-
 \subsection*{ACC measurements}
 
 As detailed below, we measured ACC for each genotyped parent-offspring using a similar but updated pipeline to that of \citet{mcauley2024genetic}.
-In addition to the quality control (QC) steps described by \citet{burnett2026snps}, we performed an additional round of QC to avoid errors from the genotyping propagating into misidentification of crossovers (COs).
+In addition to the quality control (QC) steps described by \citet{burnett2026snps}, we performed an additional round of QC to avoid errors from the genotyping propagating into misidentification of COs.
 Using \texttt{PLINK} \citep{chang2015second}, individuals and SNPs with $<0.95$ genotyping success were filtered out.
 We used the \texttt{--mendel} function in PLINK to identify Mendelian errors, and removed SNPs with $>100$ Mendelian mismatches.
 These filters left $55\ 570$ autosomal SNPs and $606$ Z-linked SNPs in $11\ 048$ pedigreed individuals.
@@ -111,17 +111,20 @@ More details on the iterative QC are given in Supplementary Material SXXX.
 If you, Susan, feel something is important enough, free to move it back here.)}
 After the final QC round, $263\ 638$ COs remained.
 The COs were distributed across $6\ 377$ gametes from $1\ 285$ females and $6\ 489$ gametes from $1\ 242$ males.
-The total autosomal crossover count (ACC) for each gamete was calculated as the sum of COs. 
-\note{Questions for Susan: are those numbers for autosomal COs only? Should I remove the earlier parts that mention the Z chromosome, since we only deal with ACCs? Why were outliers removed in `ìteration 1''? Why are there differences vs \citet{mcauley2024genetic} in the QC filtering, \eg, why did we remove chromosome 21 in iteration 2 and not 26, and use $10$ as the upper cutoff and not $9$? Is it just due to the updated genome data?}
+\note{Questions for Susan: are those numbers for autosomal COs only? Should I remove the earlier text that mentions the Z chromosome, since we only deal with ACCs? Why were outliers removed in `ìteration 1''? Why are there differences vs \citet{mcauley2024genetic} in the QC filtering, \eg, why did we remove chromosome 21 in iteration 2 and not chromosome 26, and use $10$ as the upper cutoff and not $9$? Is it just due to the updated genome data?}
+The total ACC for each gamete was calculated as the sum of COs.
 
 \subsection*{Outline of fitness analyses}
 
+\note{The following paragraph has no become quite repetitive of the introduction, perhaps I'll cut it.}
+
 We investigated how the ACC was related fitness in our study populations.
 We addressed this by performing two types of analyses.
-In the first, we investigated how the ACC in the gametes an individual received from its parents related to its fitness, and next, how an individual's own recombination rate was related to its fitness.
+In the first, we investigated how the ACC in the gametes an individual received from its parents related to its fitness, and in the next, how an individual's own recombination rate was related to its fitness.
 In both analyses, we used mixed modeling to relate ACC to fitness components, including annual reproductive success (ARS), annual adult survival (AS), and nestling survival (NS).\todo{SEJ: Should these be explicitly defined? KAA: Closer definitions are given below in their respective subsubsections.}
 The second analysis was complicated by sampling biases in the ACC phenotype, which we accounted for by using genomic prediction (GP) and measurement error modeling.
 We fitted all models separately for the sexes since male and female ACC in house sparrows have different genetic architectures, with a cross-sex additive genetic correlation of $0.29$ \citep{mcauley2024genetic}, and since fitness mechanisms could fundamentally differ between the sexes \note{(todo: find appropriate house sparrow fitness paper(s) to cite)}.
+Sample sizes for each model are listed in Table \ref{tab-ss}.
 
 \subsection*{Fitness associations of ACC in inherited gametes}
 
@@ -154,6 +157,7 @@ where $\lambda_{ij}$ is the Poisson rate linked to the linear predictor $\eta_{i
 For both the MP and PS models, $\eta_{ij}$ included an intercept, fixed effects for age (linear and quadratic) and $F_\text{ROH}$ inbreeding coefficient (linear), and unstructured random effects of measurement year, measurement island, individual ID, mother, and father.
 In the MP models, $\eta_{ij}$ also contained fixed effects of ACC in the maternal gamete (linear and quadratic), ACC in the paternal gamete (linear and quadratic). 
 In the PS models, $\eta_{ij}$ instead included the sum of the ACCs in the two parental gametes (linear and quadratic).
+% \note{(Should the models also have coverage?)} I won't have time to redo it anyways, or?
 Allowing for quadratic effects of ACC made it possible to detect potential stabilizing selection on recombination rate.
 For the age covariate, we used an orthogonal polynomial basis for the linear and quadratic term, due to high correlation between age and squared age.
 Before fitting the model, all fixed effect covariates were standardized by mean-centering and scaling by their standard deviations.
@@ -162,7 +166,7 @@ We placed independent $\N{0}{0.2^2}$ priors on the coefficients of the fixed eff
 Independent penalized complexity ($\operatorname{PC}$) priors $\operatorname{PC}(0.6, 0.05)$ were placed on the random effect standard deviations \citep{simpson2017penalising}.
 Each $\operatorname{PC}$ prior can be interpreted as assigning a prior probability of $0.05$ to the corresponding random effect standard deviation exceeding $0.6$, and gives it an expected value of $0.2$.
 Thus, our priors gave both fixed and random effects an expected range of $\pm 2\times0.2$ on the linear predictor scale, which translates to a multiplicative factor of $\exp(2\times0.2)\approx 1.5$ on the count scale.
-Similarly, the random effects were a priori unlikely to increase the count component by a multiplicative factor greater than $\exp(2\times0.6)\approx 3.3$.
+Similarly, the random effects were \textit{a priori} unlikely to increase the count component by a multiplicative factor greater than $\exp(2\times0.6)\approx 3.3$.
 For $\gamma_0$ we used a Gaussian prior $\N{0}{1.25^2}$, which we parametrized so that the zero-inflation probability $\pi$ was centered on $0.5$ with a roughly uniform shape between $0$ and $1$.
 
 \subsubsection*{Annual Survival}
@@ -274,7 +278,7 @@ We used the same prior specifications for NS as for AS, as both traits were mode
         \bottomrule 
     \end{tabular}
     \caption{Overview over the GP, MP, PS, GV-F, and PGV-F models, and respective sample sizes. In cases where the number of individuals and observations differ due to repeated measurements, the latter is given in parentheses. For GP, the size of the training set of individuals phenotyped for ACC is shown, which was shared for all three fitness traits. For GV-F and PGV-F, the total sample size and the subset that was imputed using GP are shown in separate rows.}
-    \label{tab-gp-ss}
+    \label{tab-ss}
 \end{table*}
 
 \subsection*{Fitness associations of recombination rate}
@@ -283,10 +287,10 @@ We used the same prior specifications for NS as for AS, as both traits were mode
 
 To investigate how fitness associates with an individual's recombination rate, we could in principle have related the ACCs in the gametes produced by individual $i$ directly to the fitness of $i$.
 However, since we were only able to measure ACC for genotyped individuals \textit{with genotyped offspring}, any individuals that were reproductively unsuccessful were unmeasured for ACC.
-Thus, a fitness analysis excluding these individuals would suffer from a systematic sampling bias, where less fit individuals would be missing not at random.
-In particular, analysis of NS would be impossible in this context, as only individuals that survived to adulthood could be phenotyped for ACC.
+Thus, a fitness analysis excluding these individuals would suffer from a systematic sampling bias, where less fit individuals would be missing.
+In particular, analysis of NS would be impossible in this context, as only individuals that survived to adulthood could be phenotyped for ACC (\ie, only individuals with $\mathrm{NS}_{i}$).
 As a workaround for this sampling bias, we used GP to predict additive genetic values (also known as breeding values) of ACC for \textit{all} genotyped individuals with fitness data, including non-breeders.
-By considering the fitness effects of the predicted additive genetic component of ACC, rather than the unevenly sampled ACC measurements, we eliminated the sampling bias.
+By considering the fitness effects of the predicted additive genetic component of ACC, rather than the unevenly sampled ACC measurements, we alleviated the sampling bias.
 This approach essentially uses GP as a tool for imputation of the missing ACC phenotypes.
 
 [Comment]
@@ -296,17 +300,21 @@ We used a Bayesian GP model to estimate and predict sex-specific ACC genetic val
 We then included the respective genetic values as covariates in fitness models for ARS, AS, and NS, which we label ``genetic value-fitness'' (GV-F) models to differentiate them from the MP and PS models.
 Ideally, the GP and GV-F models would have been fitted jointly so that the uncertainty from the GP would be carried forward.
 However, the joint approach was computationally infeasible, so we took care to propagate the uncertainty from the GP results into the GV-F models.
+% The GP estimates the gACC for the phenotyped individuals with much less uncertainty than the predictions for the non-phenotyped individuals.
+%\note{relegate below to suppmat?}
 Similar to the GV-F models, we also related \textit{parental} genetic values, in what we label ``parental genetic value-fitness'' (PGV-F) models.
 As with the MP and PS models, we used the fitted (P)GV-F models to predict sex-specific fitness components for given (parental) genetic values, when the remaining fixed effect covariates were set to their average values.
 The GP, GV-F, and PGV-F models, which are outlined below, were fitted separately for males and females.
 
 \subsubsection*{Genomic Prediction of ACC}
 
-We predicted additive genetic values for ACC with a GP model.
+% We predicted additive genetic values for ACC with a GP model.
 The GP model was a Bayesian linear mixed model with a Gaussian likelihood, fitted in \texttt{R-INLA} \citep{rue2009approximate}.
 Although ACC is a count trait, its rates were high enough that a continuous Gaussian likelihood is a good approximation (Figure \ref{fig-num_co} in  Supplementary Material S1).
-Let $\mathrm{ACC}_{ij}$ denote the ACC measured in the gamete that individual $i$ passed to its offspring $j$, where the number of measurements per individual varied from $0$ (missing) to $42$ (Figure \ref{fig-num_co_meas} in  Supplementary Material S1).
-We modeled
+Let $\mathrm{ACC}_{ij}$ denote the ACC measured in the gamete that individual $i$ passed to its offspring $j$, where the number of measurements per individual varied from $0$ (missing) to $42$ (Figure \ref{fig-num_co_meas} in Supplementary Material S1).
+We used ACC per gamete as the response in the GP model, rather than per-individual mean ACC.
+Using the individual mean would have resulted in heterogeneous residual variance, since the variance of the mean would depend on the (highly variable) number of ACC measurements.
+The GP model was formulated as
 \begin{equation}
     \mathrm{ACC}_{ij} = \mu + \beta_\text{coverage} \cdot x_{\text{coverage},ij} + \beta_f f_i +  g_i + z_{\text{hy},i} + z_{\text{hi},i} + z_{\text{id},i} + z_{\varepsilon,ij}\ ,
     \label{eq-gp}
@@ -320,15 +328,21 @@ Fitting the Bayesian GP model \eqref{eq-gp} yielded a joint posterior distributi
 This posterior was approximately multivariate Gaussian (results not shown), and we summarized it with the sample mean and covariance matrix obtained from $10^4$ posterior samples.
 The resulting Gaussian approximation for the distribution of $\bm g$ was used in the subsequent GV-F models.
 
+We measured the accuracy of our GP models through several $10$-fold cross-validations.
+For each sex, we split the set of individuals with ACC measurement(s) into $10$ folds, and for each fold we trained a GP model of the same form as Equation \eqref{eq-gp} on the remaining $9$ folds.
+We next predicted the genetic values in the left-out fold and computed the GP accuracy as $\Corr \left(g_i, \ \hat g_i \right)$, using the method detailed by \citet{aase2025accurate}.
+We repeated the process $6$ times, resulting in a total of $60$ estimates of GP accuracy per sex.
+% todo: add detail about, and check, what you scale with
+
 \subsubsection*{Fitness analyses using genetic values}
 
 We fitted models for ARS, AS and NS that used the posterior estimates of the genetic values $g_i$ obtained from the GP in Equation \eqref{eq-gp} as the covariate of interest.
-These GV-F models were Bayesian GLMMs with the same form as the previously described MP and PS models in Equations \eqref{eq-ars}, \eqref{eq-as} and \eqref{eq-ns}, respectively.
+These GV-F models were Bayesian GLMMs on the same general form as the previously described MP and PS models in Equations \eqref{eq-ars}, \eqref{eq-as} and \eqref{eq-ns}, respectively.
 The GV-F models differed from the MP and PS models in that we removed the maternal and paternal random effects for the two adult fitness traits (ARS and AS), and for all three fitness traits we replaced the ACC covariates with linear and quadratic effects of $g_i$.
 This replacement was not straightforward, since $g_i$ was estimated with uncertainty in GP models, and this uncertainty should be propagated into the GV-F models.
 Our need to include the square of $g_i$ as a covariate to allow detection of stabilizing selection made the uncertainty propagation challenging, as modeling uncertainty in a quadratic term would result in a non-Gaussian linear predictor, breaking a core assumption of \texttt{R-INLA}.
 To retain the squared term while also accounting for the uncertainty in $g_i$, we therefore fitted the GV-F models using MCMC as implemented in \texttt{RStan} \citep{rstan}.
-In the MCMC we treated $g_i$ as an unknown latent variable whose prior corresponds to the Gaussian approximation of the posterior distribution of $\bm g$ inferred from the GP.
+In the MCMC, we treated $g_i$ as an unknown latent variable whose prior corresponded to a Gaussian approximation of the posterior distribution of $\bm g$ inferred from the GP.
 This approach encoded both the uncertainty and the covariance structure among the genetic values $g_i$ as prior information in the GV-F models, while still allowing the fitness data to further update the distribution of $\bm g$.
 In other words, instead of fixing $g_i$, we treated $\bm g$ as a latent variable which was updated in each MCMC iteration, and used the latent $\bm g$ as a covariate with linear and quadratic effects.
 Since we simultaneously updated $g_i$ and estimated its effect on fitness, the procedure can be regarded as an example of ``feedback'' \citep{plummer2015cuts}.
@@ -366,28 +380,28 @@ We found no evidence that ACC in gametes from either parent affected the surviva
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figs/dirfit_pred_plot_ars_3x2.png}
-    \caption{Predicted sex-specific ARS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male ARS are shown in the left and right columns, respectively.}
+    \caption{\note{(todo: fix ABC labels height)}Predicted sex-specific ARS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male ARS are shown in the left and right columns, respectively.}
     \label{fig-ars_dirfit}
 \end{figure}
 
-\subsection*{GP}
+\subsection*{GP and GV-F}
 
-\note{Add: Gp accuracy (low)}
-
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figs/cv_acc_fig.png}
-    \caption{\note{todo)}}
-    \label{fig-gp-acc}
-\end{figure}
-
-\subsection*{GV-F}
+Based on the cross-validations GP accuracy was highly variable for both sexes, but markedly higher in females (Figure \ref{fig-gp-acc}).
+\note{The average accuracy was $0.3$ ish for females and $0.25$ for males. 
+So relatively low, but did carry information.}
 
 We found clear evidence of stabilizing selection on recombination rate for both sexes. The GV-F models showed that ARS and AS for both sexes were predicted to be highest for intermediate values of ACC genetic values (Figure \ref{fig-gv-f}A--D), as was male NS (Figure \ref{fig-gv-f}F).
 The predictions for female NS followed the same pattern, but with greater uncertainty (Figure \ref{fig-gv-f}E).
 % too much focus on pgv-f?
 For males, we also found modest evidence of stabilizing selection on the father's recombination rate (Supplementary Figure \ref{fig-pgv-f}B), which is consistent with the MP model (Figure \ref{fig-ars_dirfit}B).
 The lack of evidence that the same-sex parent's ACC genetic value affects AS (Figure \ref{fig-surv_bv}C and D) is also consistent with the MP model (Figure \ref{fig-as_dirfit}C--F).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figs/cv_acc_fig.png}
+    \caption{Boxplots of GP accuracy for ACC, from $6$ instances of $10$-fold cross validation per sex. Each dot corresponds to the accuracy in a single fold.}
+    \label{fig-gp-acc}
+\end{figure}
 
 \begin{figure}
     \centering
@@ -408,17 +422,27 @@ The lack of evidence that the same-sex parent's ACC genetic value affects AS (Fi
     \item For NS, the clutch ID random effect usually explained the most variance
 \end{itemize}
 
-\section*{Discussion}
+\section*{Discussion} 
+
+% P1: Summary of what we did
+Here, we employed two approaches to investigated two pathways through which an individual's recombination rate could impact fitness in a wild house sparrow population.
+In the first approach, we directly associated the ACCs of the gametes an individual inherited to that individual's fitness components (MP and PS models).
+We found inherited ACC to be related to ARS, and to a lesser degree NS.
+% \note{how?}
+In the second approach, we associated an individual's genetic value for ACCs to its fitness components (GV-F models).
+To overcome sampling biases inherent to the data ascertainment method, we used GP to predict ACC genetic value in non-sampled individuals.
+We found the genetic values to strongly imply balancing selection on recombination rate, but these results come with various caveats.
+
 
 \begin{itemize}
-    \item Kenneth: Summary of what we did
-    \item Susan: discussion and speculation on biological interpretation of results
-    \item Kenneth: novel use of genomic prediction as a tool for imputation,  challenges with measurement error
+    \item Susan: discussion and/or speculation on biological interpretation of results
+    \item Kenneth: novel use of genomic prediction as a tool for imputation, challenges with measurement error
     \item Challenges \begin{itemize}
         \item Potential biases from GP (although the opposite of what we see)
-        \item Modelling the measurement error efficiently (multiple imp. is slow)
-        \item Low genomic prediction accuracy - potentially due to the low 
+        \item Modelling the measurement error efficiently (feedback might be biased, and multiple imp. is slow)
+        \item Low-to-medium genomic prediction accuracy. But: also low heritability, so the genetic values are not hugely informative about the phenotype
     \end{itemize}
+    \item other applications for this approach: missing fraction problems in general
     \item Concluding remarks
 \end{itemize}
 
@@ -454,6 +478,7 @@ Here we show the distribution of sex-specific fitness traits (Figure \ref{fig-fi
 \end{figure}
 
 \clearpage
+%\note\floatbarrier
 
 \subsubsection*{Additional results}
 
