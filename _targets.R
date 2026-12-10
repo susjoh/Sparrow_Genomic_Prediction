@@ -2174,11 +2174,11 @@ list(
     main_mp_ps_fig,
     (dirfit_co_count_sire_pred_plot_ars_m +
        ylab("Predicted male ARS") +
-       xlab("Sire gamete ACC") +
+       xlab("Paternal gamete ACC") +
        theme(legend.position = "none")) +
       (dirfit_co_count_dam_pred_plot_ars_m +
          ylab("Predicted male ARS") +
-         xlab("Dam gamete ACC") +
+         xlab("Maternal gamete ACC") +
          guides(color = guide_legend(
            title = NULL,
            override.aes = list(
@@ -2210,7 +2210,7 @@ list(
          theme(legend.position = "none")) +
       (dirfit_co_count_dam_pred_plot_ns_f +
          ylab("Predicted female NS") +
-         xlab("Dam gamete ACC") +
+         xlab("Maternal gamete ACC") +
          theme(legend.position = "none")) +
       plot_annotation(tag_levels=list(LETTERS[1:4])) &
       theme(plot.tag.position = c(0.01, 0.94),
