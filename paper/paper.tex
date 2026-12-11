@@ -7,22 +7,22 @@
 \maketitle
 \newpage
 
-\subsection*{ESEB Abstract --- to be rewritten}
+% \subsection*{ESEB Abstract --- to be rewritten}
 
 % stole first paragraph -> intro
 
-Investigating the impact of recombination rates on fitness is complicated by the fact that identifying crossover positions during meiosis - and thus finding the crossover count - is only possible for individuals with genotyped offspring. This limitation introduces a sampling bias which prevents measuring the recombination rates of individuals that are reproductively unsuccessful, excluding them from potential fitness analyses. Failure to account for these unmeasured individuals could potentially bias analyses of the fitness effects of recombination rates. 
+% Investigating the impact of recombination rates on fitness is complicated by the fact that identifying crossover positions during meiosis - and thus finding the crossover count - is only possible for individuals with genotyped offspring. This limitation introduces a sampling bias which prevents measuring the recombination rates of individuals that are reproductively unsuccessful, excluding them from potential fitness analyses. Failure to account for these unmeasured individuals could potentially bias analyses of the fitness effects of recombination rates. 
 
-\subsubsection*{Materials and methods}
-We used a long-term house sparrow study system from northern Norway with extensive pedigree, genotype, and fitness data to investigate the relationship between individual recombination rates and fitness components. The genomic and pedigree data were leveraged to measure autosomal crossover count (ACC) in adult house sparrows, resulting in one ACC measure per genotyped parent-offspring pair. We estimated sex-specific individual genetic values for ACC by using the phenotypic ACC measures for each parent as responses in a genomic prediction model. The genomic prediction, implemented as a Bayesian G-BLUP model, allowed us to estimate these genetic values in more than 2,600 phenotyped individuals, as well as in more than 2,900 additional individuals with no recorded offspring, correcting the aforementioned sampling bias and increasing the sample size of the subsequent fitness analyses. % rewrite to frontload that we fixed the sampling bias and that we first 
+% \subsubsection*{Materials and methods}
+% We used a long-term house sparrow study system from northern Norway with extensive pedigree, genotype, and fitness data to investigate the relationship between individual recombination rates and fitness components. The genomic and pedigree data were leveraged to measure autosomal crossover count (ACC) in adult house sparrows, resulting in one ACC measure per genotyped parent-offspring pair. We estimated sex-specific individual genetic values for ACC by using the phenotypic ACC measures for each parent as responses in a genomic prediction model. The genomic prediction, implemented as a Bayesian G-BLUP model, allowed us to estimate these genetic values in more than 2,600 phenotyped individuals, as well as in more than 2,900 additional individuals with no recorded offspring, correcting the aforementioned sampling bias and increasing the sample size of the subsequent fitness analyses. % rewrite to frontload that we fixed the sampling bias and that we first 
 
-We then related the estimated genetic values to sex-specific fitness components, including annual reproductive success, annual survival, and nestling survival. As the individuals without ACC measurements had higher uncertainty in their estimated genetic values, we used measurement error modeling to account for the heterogeneous genetic value uncertainties. 
+% We then related the estimated genetic values to sex-specific fitness components, including annual reproductive success, annual survival, and nestling survival. As the individuals without ACC measurements had higher uncertainty in their estimated genetic values, we used measurement error modeling to account for the heterogeneous genetic value uncertainties. 
 
-\subsubsection*{Results}
-We found that individual ACC was related to male and female annual survival, with predicted annual survival peaking at intermediate genetic values for individual ACC. We also found weak evidence that males with intermediate genetic values had higher annual recruit production, but no evidence of a relationship with reproductive success in females. Altogether these results suggest potential stabilizing selection against extreme values of ACC, especially in male house sparrows.
+% \subsubsection*{Results}
+% We found that individual ACC was related to male and female annual survival, with predicted annual survival peaking at intermediate genetic values for individual ACC. We also found weak evidence that males with intermediate genetic values had higher annual recruit production, but no evidence of a relationship with reproductive success in females. Altogether these results suggest potential stabilizing selection against extreme values of ACC, especially in male house sparrows.
 
-\subsubsection*{Conclusions}
-We demonstrate that individual variation in recombination rates influences fitness in a wild house sparrow population, with evidence of stabilizing selection on ACC particularly in male house sparrows. To interpret this association, we consider possible underlying biological mechanisms. On the methodological side, we present genomic prediction as a tool to address sampling biases. This novel approach allowed us to investigate the fitness consequences of a trait that can only be directly measured in reproductively successful individuals and allowed us to include several thousand individuals in the analysis that would otherwise have been excluded.
+% \subsubsection*{Conclusions}
+% We demonstrate that individual variation in recombination rates influences fitness in a wild house sparrow population, with evidence of stabilizing selection on ACC particularly in male house sparrows. To interpret this association, we consider possible underlying biological mechanisms. On the methodological side, we present genomic prediction as a tool to address sampling biases. This novel approach allowed us to investigate the fitness consequences of a trait that can only be directly measured in reproductively successful individuals and allowed us to include several thousand individuals in the analysis that would otherwise have been excluded.
 
 \section*{Introduction}
 
@@ -111,7 +111,7 @@ More details on the iterative QC are given in Supplementary Material SXXX.
 If you, Susan, feel something is important enough, free to move it back here.)}
 After the final QC round, $263\ 638$ COs remained.
 The COs were distributed across $6\ 377$ gametes from $1\ 285$ females and $6\ 489$ gametes from $1\ 242$ males.
-\note{Questions for Susan: are those numbers for autosomal COs only? Should I remove the earlier text that mentions the Z chromosome, since we only deal with ACCs? Why were outliers removed in `ìteration 1''? Why are there differences vs \citet{mcauley2024genetic} in the QC filtering, \eg, why did we remove chromosome 21 in iteration 2 and not chromosome 26, and use $10$ as the upper cutoff and not $9$? Is it just due to the updated genome data?}
+\note{Questions for Susan: are those numbers for autosomal COs only? Should I remove the earlier text that mentions the Z chromosome, since we only deal with ACCs? Why were outliers removed in ``iteration 1''? Why are there differences vs \citet{mcauley2024genetic} in the QC filtering, \eg, why did we remove chromosome 21 in iteration 2 and not chromosome 26, and use $10$ as the upper cutoff and not $9$? Is it just due to the updated genome data?}
 The total ACC for each gamete was calculated as the sum of COs.
 
 \subsection*{Outline of fitness analyses}
@@ -133,12 +133,13 @@ The ACC information was incorporated in two different ways.
 In what we label the ``maternal and paternal'' (MP) models, the ACCs in the gametes from the mother and father were treated as separate fixed effects in the same model, while in the ``parental sum'' (PS) models we treated the sum of the ACC in the mother's and father's gametes as one variable.
 The MP models therefore allowed for the possibility that the egg-derived and sperm-derived ACCs have different fitness effects, with these effects estimated conditional on each other.
 Conversely, the PS models considered the effect of overall inherited ACC, irrespective of source parent.
-We used the fitted MP and PS models to predict sex-specific fitness components for given values of parental ACC, given that remaining fixed effect covariates were set to their average values.
+We used the fitted MP and PS models to predict sex-specific fitness components for given values of parental ACC, given that remaining fixed effect covariates were set to their average values and random effects set to zero.
 Below we outline the MP and PS models for the three fitness traits.
 
 \subsubsection*{Annual reproductive success}
 
-ARS was modeled with a zero-inflated Poisson likelihood, so that $\text{ARS}_{ij}$, the number of recruits produced by individual $i$ in its $j^\text{th}$ adult year, was given by
+ARS was modeled with a zero-inflated Poisson likelihood (see trait distribution in Supplementary Figure \ref{fig-fitness_desc}).
+That is, $\text{ARS}_{ij}$, the number of recruits produced by individual $i$ in its $j^\text{th}$ adult year, was given by
 \begin{align} % Zero-inflated Poisson GLMM
 \begin{split}
 \label{eq-ars}
@@ -171,7 +172,8 @@ For $\gamma_0$ we used a Gaussian prior $\N{0}{1.25^2}$, which we parametrized s
 
 \subsubsection*{Annual Survival}
 
-We modeled AS as a binomial trait with a logistic model, so that
+We modeled AS as a binomial trait with a logistic model (see trait distribution in Supplementary Figure \ref{fig-fitness_desc}).
+Thus, 
 \begin{align}
 \begin{split}
 \label{eq-as}
@@ -194,7 +196,8 @@ Using the same centering, the PC priors implied that random effects were conside
 
 \subsubsection*{Nestling survival}
 
-As with AS, NS was modeled as a binomial trait, so that
+As with AS, NS was modeled as a binomial trait (see trait distribution in Supplementary Figure \ref{fig-fitness_desc}).
+In other words,
 \begin{align}
 \begin{split}
 \label{eq-ns}
@@ -346,7 +349,8 @@ In the MCMC, we treated $g_i$ as an unknown latent variable whose prior correspo
 This approach encoded both the uncertainty and the covariance structure among the genetic values $g_i$ as prior information in the GV-F models, while still allowing the fitness data to further update the distribution of $\bm g$.
 In other words, instead of fixing $g_i$, we treated $\bm g$ as a latent variable which was updated in each MCMC iteration, and used the latent $\bm g$ as a covariate with linear and quadratic effects.
 Since we simultaneously updated $g_i$ and estimated its effect on fitness, the procedure can be regarded as an example of ``feedback'' \citep{plummer2015cuts}.
-Feedback models are highly flexible, so we performed a permutation analysis with $250$ replicates to ensure that the method did not produce false-positive results (\note{details to come in suppmat}). % Permutation analyses showed that this approach did not produce false-positive results (see SXX).
+Feedback models are highly flexible, so we performed a permutation analysis with $250$ replicates to ensure that the method did not produce false-positive results (\note{details to come in suppmat}). 
+% \note: individuals were scrambled, but with prior structure intact: covariances were kept
 \note{SM: Consider putting the below details in suppmat.}
 Each MCMC model consisted of $16$ chains which ran for $48\ 000$ iterations, including $8\ 000$ burn-in iterations.
 To conserve storage memory, we retained every $160^\text{th}$ iteration, resulting in a total of $4\ 000$ posterior samples per model.
@@ -363,45 +367,52 @@ The covariate $g_{p(i)}$ was treated with the same measurement error model as us
  
 \section*{Results}
 
-\subsection*{Descriptive results}
+\subsection*{MP and PS results}
 
-\note{Add: reference to the descriptive figures}
+% \note{add somewhere that AS/NS y-axis are predicted survival PROBABILITIES}
 
-\subsection*{MP/PS}
+For the MP/PS models, we here highlight the cases where the posterior $95\%$ credible interval for either the linear or quadratic coefficients for the ACC-related fixed effects did not contain $0$.
+This was the case only for a few cases: ACC in inherited gamete(s) was most clearly related to ARS in male offspring, and to NS in female offspring.
+Male ARS was predicted to be highest when the father's gamete had intermediate ACC (MP model, Figure \ref{fig-main_dirfit}A), consistent with stabilizing selection.
+In the same MP model, we found that higher male ARS was also associated with higher ACC in the mother's gamete (MP model, Figure \ref{fig-main_dirfit}B).
+The effect of the sum of ACC in the parental gametes on male ARS was consistent with the separate parental effects (PS model, Figure \ref{fig-main_dirfit}C).
+For female NS, we found a concave quadratic effect on ACC in the gamete from the mother (Figure \ref{fig-main_dirfit}D), again consistent with stabilizing selection.
+Prediction plots for the remaining, more uncertain, cases of MP or PS models are found in Supplementary Figures \ref{fig-ars_dirfit}, \ref{fig-as_dirfit}, and \ref{fig-ns_dirfit}.
 
-% \note{Priming sentence that explains why we only show ARS here}
+% Leftovers from before:
+% Only the ACC in the mother's gamete showed an association with female ARS, with a slight directional selection for lower ACC (MP model, Figure \ref{fig-ars_dirfit}C).
+% We found no evidence that ACC in gametes from either parent affected the survival traits (AS and NS) for either sex (Supplementary Figure \ref{fig-as_dirfit}, Supplementary Figure \ref{fig-ns_dirfit}A-B, D-F),
+% \note rest are in the supplement.
 
-Male ARS was predicted to be highest when the father's gamete had intermediate ACC (MP model, Figure \ref{fig-ars_dirfit}B), indicating stabilizing selection.
-For male ARS, we also found modest evidence of directional selection for higher ACC in the mother's gamete (MP model, Figure \ref{fig-ars_dirfit}D).
-The effect of the sum of ACC in the parental gametes on male ARS appears to be a combination of these two effects (PS model, Figure \ref{fig-ars_dirfit}F).
-Only the ACC in the mother's gamete showed an association with female ARS, with a slight directional selection for lower ACC (MP model, Figure \ref{fig-ars_dirfit}C).
-We found no evidence that ACC in gametes from either parent affected the survival traits (AS and NS) for either sex (Supplementary Figure \ref{fig-as_dirfit}, Supplementary Figure \ref{fig-ns_dirfit}A-B, D-F), except for female NS, which showed potential stabilizing selection on ACC in the gamete from the mother (Supplementary Figure \ref{fig-ns_dirfit}C).
 
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figs/main_mp_ps_fig.png}
-    \caption{\note{todo}}
+    \caption{Predicted sex-specific fitness components as a function of ACC measured in inherited gametes. Predictions are conditional on other fixed effect covariates set to their mean values, and random effects set to zero. Panels \textbf{A} shows male ARS vs the ACC in the paternal gamete (model MP), panel \textbf{B} shows male ARS vs the ACC in the maternal gamete (model MP), panel \textbf{C} shows male ARS vs the sum of the two parental gametes (model PS), and \textbf{D}) shows female NS vs the ACC in the maternal gamete (model MP).}
     \label{fig-main_dirfit}
 \end{figure}
 
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{figs/dirfit_pred_plot_ars_3x2.png}
-    \caption{Predicted sex-specific ARS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male ARS are shown in the left and right columns, respectively.}
-    \label{fig-ars_dirfit}
-\end{figure}
+\subsection*{GP and GV-F results}
 
-\subsection*{GP and GV-F}
+Based on the cross-validations, GP accuracy was highly variable for both sexes, but markedly higher in females (Figure \ref{fig-gp-acc}).
+The average accuracy was \note{$0.4$} for females and \note{$0.25$} for males. 
+% so relatively low, but did carry information
+The accuracy of the main GP models that imputed gACC could be larger, since the that model had a somewhat larger training set than the cross-validation models.
 
-Based on the cross-validations GP accuracy was highly variable for both sexes, but markedly higher in females (Figure \ref{fig-gp-acc}).
-\note{The average accuracy was $0.3$ ish for females and $0.25$ for males. 
-So relatively low, but did carry information.}
+The GV-F models showed strong evidence of stabilizing selection on gACC for both sexes. 
+We found that ARS and AS for both sexes were predicted to be highest for gACC close to the population mean at $0$ (Figure \ref{fig-gv-f}A--D), with declining fitness in both the negative and positive direction.
+Posterior means for the NS followed a similar pattern, but with greater uncertainty (Figure \ref{fig-gv-f}E--F).
+The greater uncertainty for NS is not surprising, given that the vast majority of gACC values were imputed in the GV-F analysis of NS.
+% \note: Note that the GV-F models generally attenuated the gACC compared to the prior gACC from the GP: more extreme gACCs were shifted closer to zero.
+% suspiciously so, the shift is greater the less uncertainty there is in the GV-F results. benign reading: more fitness data gives larger posterior shift. bad reading: false positives.
+% but luckily:
+The permutation test for predicted male AS showed no evidence of inflated false positives.
+The false positive rates were $3.6\%$ and $5.6\%$ for the linear and quadratic coefficients, respectively, that is, nominal.
 
-We found clear evidence of stabilizing selection on recombination rate for both sexes. The GV-F models showed that ARS and AS for both sexes were predicted to be highest for intermediate values of ACC genetic values (Figure \ref{fig-gv-f}A--D), as was male NS (Figure \ref{fig-gv-f}F).
-The predictions for female NS followed the same pattern, but with greater uncertainty (Figure \ref{fig-gv-f}E).
-% too much focus on pgv-f?
-For males, we also found modest evidence of stabilizing selection on the father's recombination rate (Supplementary Figure \ref{fig-pgv-f}B), which is consistent with the MP model (Figure \ref{fig-ars_dirfit}B).
-The lack of evidence that the same-sex parent's ACC genetic value affects AS (Figure \ref{fig-surv_bv}C and D) is also consistent with the MP model (Figure \ref{fig-as_dirfit}C--F).
+
+% pgv-f?
+For males, we also found modest evidence of stabilizing selection on the father's recombination rate (Supplementary Figure \ref{fig-pgv-f}B), which is consistent with the MP model (Figure \ref{fig-main_dirfit}A).
+The lack of evidence that the same-sex parent's ACC genetic value affects AS (Supplementary Figure \ref{fig-pgv-f}C and D) is also consistent with the MP model (Supplementary Figure \ref{fig-as_dirfit}C--F).
 
 \begin{figure}
     \centering
@@ -413,13 +424,14 @@ The lack of evidence that the same-sex parent's ACC genetic value affects AS (Fi
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figs/stan_gvf_bv_plot_3x2.png}
-    \caption{\note{todo)}}
+    \caption{Predicted sex-specific fitness components as a function of gACC, extracted from the GV-F models. Predictions are conditional on other fixed effect covariates set to their mean values, and random effects set to zero. The first row (panels \textbf{A} and \textbf{B}) shows results for ARS, the second row (panels \textbf{C} and \textbf{D}) shows results for AS, and the third row (panels \textbf{E} and \textbf{F}) shows results for NS. Results for females and males are shown in the left and right columns, respectively.}
     \label{fig-gv-f}
 \end{figure}
 
 \subsection*{Other results}
 
-\note{KAA: I have made figures for all fixed effect coefficients, random effects standard deviations, and the levels of the year and island random effects, but it's too much to include it all. It can go into a huge supplement, I suppose. Below is my quick summary of the general trends, but feel free to dig through the ``figs'' folder if you are curious.}
+\note{KAA: I have made figures for all fixed effect coefficients, random effects standard deviations, and the levels of the year and island random effects, but it's too much to include it all. It can go into a huge supplement, I suppose. Below is my quick summary of the general trends, but feel free to dig through the ``figs'' folder if you are curious.
+Or make into tables, uuuugh.}
 
 \begin{itemize}
     \item Age had a quadratic impact on ARS for males (\ie, intermediate age was best), and a negative impact on AS for both sexes
@@ -448,6 +460,7 @@ We found the genetic values to strongly imply balancing selection on recombinati
         \item Potential biases from GP (although the opposite of what we see)
         \item Modelling the measurement error efficiently (feedback might be biased, and multiple imp. is slow)
         \item Low-to-medium genomic prediction accuracy. But: also low heritability, so the genetic values are not hugely informative about the phenotype
+        \item a more bespoke permutation test could be beneficical.
     \end{itemize}
     \item other applications for this approach: missing fraction problems in general
     \item Concluding remarks
@@ -488,18 +501,24 @@ Here we show the distribution of sex-specific fitness traits (Figure \ref{fig-fi
 %\note\floatbarrier
 
 \subsubsection*{Additional results}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figs/dirfit_pred_plot_ars_3x2.png}
+    \caption{Predicted sex-specific ARS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male ARS are shown in the left and right columns, respectively.}
+    \label{fig-ars_dirfit}
+\end{figure}
 
 \begin{figure}
     \centering
         \includegraphics[width=\linewidth]{figs/dirfit_pred_plot_as_3x2.png}
-    \caption{Predicted sex-specific AS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male ARS are shown in the left and right columns, respectively.}
+    \caption{Predicted sex-specific AS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male AS are shown in the left and right columns, respectively.}
     \label{fig-as_dirfit}
 \end{figure}
 
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figs/dirfit_pred_plot_ns_3x2.png}
-    \caption{Predicted sex-specific NS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male ARS are shown in the left and right columns, respectively.}
+    \caption{Predicted sex-specific NS as a function of ACC measured in the inherited gametes, with other fixed effect covariates held at their mean values. The first two rows (panels \textbf{A}--\textbf{D}) show results from the MP model, while the third row (panels \textbf{E} and \textbf{F}) shows results from the PS model. Results for female and male NS are shown in the left and right columns, respectively.}
     \label{fig-ns_dirfit}
 \end{figure}
 
