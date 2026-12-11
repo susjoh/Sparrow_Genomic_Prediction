@@ -1835,6 +1835,8 @@ list(
                    p4 = stan_bv_out_vs_in_plot_surv_adult_m,
                    p5 = stan_bv_out_vs_in_plot_n2_f,
                    p6 = stan_bv_out_vs_in_plot_n2_m,
+                   labs = paste0(LETTERS[1:6], ": ",
+                                 c("ARS", "ARS", "AS", "AS", "NS", "NS")),
                    tit_str = "GV-F models")
   ),
   tar_target(
@@ -1945,6 +1947,8 @@ list(
                    p4 = stan_bv_out_vs_in_plot_surv_parent_m,
                    p5 = stan_bv_out_vs_in_plot_nest_f,
                    p6 = stan_bv_out_vs_in_plot_nest_m,
+                   labs = paste0(LETTERS[1:6], ": ",
+                                 c("ARS", "ARS", "AS", "AS", "NS", "NS")),
                    tit_str = "PGV-F models")
   ),
   tar_target(
@@ -2158,6 +2162,8 @@ list(
                    p2 = stan_bv_out_vs_in_plot_cc_ars_adult_m,
                    p3 = stan_bv_out_vs_in_plot_cc_surv_adult_f,
                    p4 = stan_bv_out_vs_in_plot_cc_surv_adult_m,
+                   labs = paste0(LETTERS[1:6], ": ",
+                                 c("ARS", "ARS", "AS", "AS")),
                    tit_str = "GV-F models (complete-case)")
   ),
   tar_target(

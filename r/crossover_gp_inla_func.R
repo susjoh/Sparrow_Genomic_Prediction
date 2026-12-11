@@ -2287,17 +2287,18 @@ plot_bv_out_vs_in <- function(stats, dat) {
   bv_out_sd <- bv_stats[, "sd"]
 
   ggplot(mapping = aes(x = bv_in, y = bv_out)) +
-    geom_point() +
+    geom_point(size = 1, alpha = 0.6) +
     stat_smooth(formula = y ~ x, method = "lm") +
     geom_abline(slope = 1, intercept = 0) +
     theme_minimal() +
-    coord_fixed(ratio = 1) +
-    xlab("Input genetic value") +
-    ylab("Output genetic value") +
+    # coord_fixed(ratio = 1) +
+    xlab("Prior mean gACC") +
+    ylab("Posterior mean gACC") +
     scale_x_continuous(limits = range(bv_in, bv_out)) +
     scale_y_continuous(limits = range(bv_in, bv_out)) +
     theme(panel.border = element_rect(fill = NA),
-          panel.grid.minor = element_blank()) # +
+          panel.grid.minor = element_blank(),
+          panel.grid.major = element_blank()) # +
   # geom_errorbar(mapping = aes(ymin = bv_out - bv_out_sd,
   #                             ymax = bv_out + bv_out_sd))
   # geom_errorbarh(mapping = aes(xmin = bv_in - bv_in_sd,
