@@ -2279,23 +2279,32 @@ make_logit_preds_and_marg <- function(data,
   lst(df_pred, df_marg)
 }
 
-plot_bv_out_vs_in <- function(stats, dat) {
+plot_bv_out_vs_in <- function(stats, dat, idx_col = "id_idx") {
   bv_in <- dat$bv_mean
   bv_in_sd <- dat$bv_sd
   bv_stats <- stats[grepl(x = rownames(stats), pattern = "bv_lat"), ]
   bv_out <- bv_stats[, "mean"]
   bv_out_sd <- bv_stats[, "sd"]
 
-  ggplot(mapping = aes(x = bv_in, y = bv_out)) +
-    geom_point(size = 1, alpha = 0.6) +
-    stat_smooth(formula = y ~ x, method = "lm") +
-    geom_abline(slope = 1, intercept = 0) +
+  if ("par_idx" %in% names(dat)) {
+    idx_col <- "par_idx"
+  }
+
+  co_meas <- dat$co_meas[!duplicated(dat[[idx_col]])]
+
+  ggplot(mapping = aes(x = bv_in, y = bv_out, color = !co_meas)) +
+    geom_point(size = 1, alpha = 0.6, stroke = 0) +
+    # stat_smooth(formula = y ~ x, method = "lm", linewidth = 0.3) +
+    geom_abline(slope = 1, intercept = 0, linewidth = 0.3) +
     theme_minimal() +
     # coord_fixed(ratio = 1) +
     xlab("Prior mean gACC") +
     ylab("Posterior mean gACC") +
     scale_x_continuous(limits = range(bv_in, bv_out)) +
     scale_y_continuous(limits = range(bv_in, bv_out)) +
+    scale_colour_manual(name = "Imputed",
+                        values = c("TRUE" = "#8C8C8C",
+                                   "FALSE" = "#009E73")) +
     theme(panel.border = element_rect(fill = NA),
           panel.grid.minor = element_blank(),
           panel.grid.major = element_blank()) # +
