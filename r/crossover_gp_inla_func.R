@@ -3188,3 +3188,49 @@ make_abs_bv_mean_vs_co_n_plot <- function(dat, n_bin = 7) {
           panel.grid.minor.y = element_blank(),
           panel.border = element_rect(fill = NA, colour = "grey30"))
 }
+
+plot_bv_shift_vs_co_n <- function(stats, dat, idx_col = "id_idx", n_bin = 7) {
+  bv_in <- dat$bv_mean
+  bv_in_sd <- dat$bv_sd
+  bv_stats <- stats[grepl(x = rownames(stats), pattern = "bv_lat"), ]
+  bv_out <- bv_stats[, "mean"]
+  bv_out_sd <- bv_stats[, "sd"]
+
+  if ("par_idx" %in% names(dat)) {
+    idx_col <- "par_idx"
+  }
+
+  dd <- data.frame(abs_bv_shift = abs(bv_in - bv_out),
+                   co_n = dat$co_n[!duplicated(dat[[idx_col]])])
+
+  ## ---- 1. quantile-based grouping ---------------------------
+  q  <- quantile(dd$co_n[dd$co_n > 0],
+                 probs = seq(1 / (n_bin - 1),
+                             1 - 1 / (n_bin - 1),
+                             by = 1 / (n_bin - 1)))
+  br <- sort(unique(c(-0.5, 0.5, q, Inf)))
+  dd$co_n_grp <- cut(dd$co_n, breaks = br, right = TRUE)
+
+  ## readable labels = integer range actually present in each bin
+  lab <- tapply(dd$co_n, dd$co_n_grp, function(v)
+    if (min(v) == max(v)) as.character(min(v))
+    else paste0(min(v), "-", max(v)))
+  dd$co_n_grp <- factor(dd$co_n_grp, labels = lab)
+
+  ## ---- 2. axis labels with group sizes ----------------------------------
+  lv    <- levels(dd$co_n_grp)
+  n_lab <- as.integer(table(dd$co_n_grp)[lv])
+
+  ax_lab <- setNames(paste0(lv, "\n(n = ", n_lab, ")"), lv)
+
+  ## ---- 3. plot ----------------------------------------------------------
+  ggplot(dd, aes(x = co_n_grp, y = abs_bv_shift)) +
+    geom_boxplot() +
+    scale_x_discrete(labels = ax_lab) +
+    theme_minimal(base_size = 13) +
+    labs(x = "Number of ACC measurements (binned)",
+         y = "Absolute prior-posterior mean shift of gACC") +
+    theme(panel.grid.major.x = element_blank(),
+          panel.grid.minor.y = element_blank(),
+          panel.border = element_rect(fill = NA, colour = "grey30"))
+}

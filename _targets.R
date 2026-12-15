@@ -433,6 +433,20 @@ fitmod_map <- tar_map(
     plot_bv_out_vs_in(stats = stan_post_stats, dat = stan_data)
   ),
   tar_target(
+    stan_bv_shift_vs_co_n_plot,
+    plot_bv_shift_vs_co_n(stats = stan_post_stats, dat = stan_data)
+  ),
+  tar_target(
+    stan_bv_shift_vs_co_n_plot_png,
+    ggsave_path(paste0("figs/bv_figs/shift_",
+                       trait_short, "_", model_label, "_", sex, ".png"),
+                plot = stan_bv_shift_vs_co_n_plot,
+                width = 6.14,
+                height = 6.14,
+                device = "png"),
+    format = "file"
+  ),
+  tar_target(
     stan_bv_pred_marg,
     pred_marg_func(samp = stan_samps,
                    data = fitness_data,
