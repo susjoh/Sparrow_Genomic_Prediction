@@ -337,35 +337,32 @@ fitmod_map <- tar_map(
     deployment = "main"
   ),
   tar_target(
-    # We generally find more extreme estimated bvs with the more measurements?
-    bv_absmean_vs_co_meas_plot,
-    dplyr::filter(fitness_data, !duplicated(ringnr)) %>%
-      ggplot(aes(y = abs(bv_mean), group = (co_n != 0), x = (co_n != 0))) +
-      geom_boxplot() +
-      labs(y = "Absolute estimated genetic value",
-           x = "Phenotyped for ACC or not"),
-    deployment = "main"
+    bv_sd_vs_co_n_plot,
+    make_bv_sd_vs_co_n_plot(dat = fitness_data)
   ),
   tar_target(
-    # We generally find more extreme estimated bvs with the more measurements?
-    bv_sd_vs_co_meas_plot,
-    dplyr::filter(fitness_data, !duplicated(ringnr)) %>%
-      ggplot(aes(y = bv_sd, group = (co_n != 0), x = (co_n != 0))) +
-      geom_boxplot() +
-      labs(y = "S.d. of genetic value",
-           x = "Phenotyped for ACC or not"),
-    deployment = "main"
+    bv_sd_vs_co_n_plot_png,
+    ggsave_path(paste0("figs/bv_figs/sd_",
+                       trait_short, "_", model_label, "_", sex, ".png"),
+                plot = bv_sd_vs_co_n_plot,
+                width = 6.14,
+                height = 6.14,
+                device = "png"),
+    format = "file"
   ),
   tar_target(
-    # We generally find more extreme estimated bvs with the more measurements?
-    bv_vs_n_meas_plot,
-    dplyr::filter(fitness_data, !duplicated(ringnr)) %>%
-      ggplot(aes(y = abs(bv_mean), x = ifelse(is.na(co_n), 0, co_n))) +
-      geom_point() +
-      labs(y = "Absolute estimated genetic value",
-           x = "Number of crossover count measurements") +
-      geom_smooth(formula = y ~ x, method = "loess"),
-    deployment = "main"
+    abs_bv_mean_vs_co_n_plot,
+    make_abs_bv_mean_vs_co_n_plot(dat = fitness_data)
+  ),
+  tar_target(
+    abs_bv_mean_vs_co_n_plot_png,
+    ggsave_path(paste0("figs/bv_figs/mean_",
+                       trait_short, "_", model_label, "_", sex, ".png"),
+                plot = abs_bv_mean_vs_co_n_plot,
+                width = 6.14,
+                height = 6.14,
+                device = "png"),
+    format = "file"
   ),
   tar_target(
     # We generally find more extreme estimated bvs with the more measurements?
