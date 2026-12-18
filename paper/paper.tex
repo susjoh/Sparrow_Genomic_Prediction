@@ -55,12 +55,12 @@ Thus, any analysis linking the estimated ACCs to an individual's own fitness com
 To deal with this sample bias, we propose a novel use of genomic prediction (GP) as a tool to impute missing data. 
 GP allows us to predict genetic values for heritable traits in non-phenotyped, but genotyped, individuals based on genetic similarity to a training set of phenotyped \textit{and} genotyped individuals.
 GP also estimates the genetic values for the phenotyped individuals, with high precision.
-Recombination rates are known to be heritable \note{(cite)}, meaning that we can predict genetic values for ACC in every genotyped individual by training a GP model on a set of genotyped individuals phenotyped for ACC.
+Recombination rates are known to be heritable \note{(cite)}, meaning that we can predict genetic values for ACC (which we label gACC) in every genotyped individual by training a GP model on a set of genotyped individuals phenotyped for ACC.
 Because a given ACC measurement corresponds to a genotyped parent-offspring pair, each parent can be associated with several ACC values.
 Each of these ACCs can be viewed as a repeated measurement of the same quantity, which depends on the parent's underlying recombination rate.
 The genetic values from the GP reflect said underlying recombination rate.
-Relating fitness to the predicted genetic values for ACC (which we label gACC) alleviates the sample bias that would have occurred had we instead related fitness to the unevenly sampled ACC phenotypes.
-Note that our GP approach necessitates propagation of the uncertainty from the GP models into the fitness models.
+Relating fitness to the predicted genetic values for gACC alleviates the sample bias that would have occurred had we instead related fitness to the unevenly sampled ACC phenotypes.
+Note that our GP approach necessitates propagation of the uncertainty from the GP models into the uncertainty of parameters in the fitness models.
 
 Here, we investigated the relationship between recombination and fitness components in a metapopulation of house sparrows in the Helgeland archipelago, Northern Norway.
 \citet{mcauley2024genetic} previously performed quantitative genetic analyses of ACC in the metapopulation.
@@ -345,18 +345,27 @@ The GV-F models differed from the MP and PS models in that we removed the matern
 This replacement was not straightforward, since $g_i$ was estimated with uncertainty in GP models, and this uncertainty should be propagated into the GV-F models.
 Our need to include the square of $g_i$ as a covariate to allow detection of stabilizing selection made the uncertainty propagation challenging, as modeling uncertainty in a quadratic term would result in a non-Gaussian linear predictor, breaking a core assumption of \texttt{R-INLA}.
 To retain the squared term while also accounting for the uncertainty in $g_i$, we therefore fitted the GV-F models using MCMC as implemented in \texttt{RStan} \citep{rstan}.
-In the MCMC, we treated $g_i$ as an unknown latent variable whose prior corresponded to a Gaussian approximation of the posterior distribution of $\bm g$ inferred from the GP.
+In the MCMC, we treated $g_i$ as an unknown latent variable whose prior corresponded to a Gaussian approximation of the posterior distribution of $\bm g$ inferred from the GP, with mean vector $\hat{\bm{\mu}}_{g}$ and covariance matrix $\hat{\bm{\Sigma}}_{g}$.
+% \note{Not accounting for the covariance would have made the prior too loose}
 This approach encoded both the uncertainty and the covariance structure among the genetic values $g_i$ as prior information in the GV-F models, while still allowing the fitness data to further update the distribution of $\bm g$.
 In other words, instead of fixing $g_i$, we treated $\bm g$ as a latent variable which was updated in each MCMC iteration, and used the latent $\bm g$ as a covariate with linear and quadratic effects.
 Since we simultaneously updated $g_i$ and estimated its effect on fitness, the procedure can be regarded as an example of ``feedback'' \citep{plummer2015cuts}.
-Feedback models are highly flexible, so we performed a permutation analysis with $250$ replicates to ensure that the method did not produce false-positive results (\note{details to come in suppmat}). 
-% \note: individuals were scrambled, but with prior structure intact: covariances were kept
-\note{SM: Consider putting the below details in suppmat.}
 Each MCMC model consisted of $16$ chains which ran for $48\ 000$ iterations, including $8\ 000$ burn-in iterations.
 To conserve storage memory, we retained every $160^\text{th}$ iteration, resulting in a total of $4\ 000$ posterior samples per model.
 We used the default \texttt{RStan} settings, except we set \texttt{adapt\_delta = 0.96} to mitigate divergent transitions.
 With the above settings, every MCMC chain converged with good mixing.
 All GV-F models used the same priors that were used in the MP and PS models for the same fitness trait.
+
+Since feedback models are highly flexible, we performed a permutation analysis with $250$ replicates to assess whether the method produced false positive results. 
+In a given replicate, we randomly scrambled the entries in the Gaussian approximation of $g_i$ from the GP.
+We applied the permutation both to $\hat{\mu}_g$ and to the rows and columns of $\hat \Sigma_{g}$.
+Thus, any potential association between $g_i$ and the response was broken, while the prior retained the covariance structure of the genetic values.
+% same marginal distribution
+Next, we fitted a model in each replicate with the same procedure as for the standard GV-F models with identical MCMC settings, using the respective scrambled covariate.
+For each replicate, we checked whether the posterior $95\%$ CIs for the linear and quadratic fixed effect coefficients for $g_i$ overlapped zero.
+If they did not, we considered this to be a false positive for the respective coefficient.
+From a well-calibrated model, we expect a nominal false positive rate of $\approx 5\%$ from random variation, so a rate of $\gg 5\%$ would imply that our model was prone to producing false positives.
+Due to heavy computational demands, we only performed the permutation analysis for one of the GV-F models, namely the model for male AS.
 
 % \note{KAA: I guess PGV-F can probably be relegated to supplementary material.}
 We also related an individual's fitness to their same-sex parent's genetic value for ACC, in models that we label \textit{parental genetic value-fitness} models (PGV-F).
@@ -395,17 +404,15 @@ Prediction plots for the remaining, more uncertain, cases of MP or PS models are
 \subsection*{GP and GV-F results}
 
 Based on the cross-validations, GP accuracy was highly variable for both sexes, but markedly higher in females (Figure \ref{fig-gp-acc}).
-The average accuracy was \note{$0.4$} for females and \note{$0.25$} for males. 
+The average accuracy was $0.40$ for females and $0.25$ for males. 
 % so relatively low, but did carry information
-The accuracy of the main GP models that imputed gACC could be larger, since the that model had a somewhat larger training set than the cross-validation models.
+Since the training set was larger in the main GP models that imputed gACC than in the cross-validation, the accuracy of the gACC could be higher.
 
 The GV-F models showed strong evidence of stabilizing selection on gACC for both sexes. 
 We found that ARS and AS for both sexes were predicted to be highest for gACC close to the population mean at $0$ (Figure \ref{fig-gv-f}A--D), with declining fitness in both the negative and positive direction.
 Posterior means for the NS followed a similar pattern, but with greater uncertainty (Figure \ref{fig-gv-f}E--F).
-The greater uncertainty for NS is not surprising, given that the vast majority of gACC values were imputed in the GV-F analysis of NS.
-% \note: Note that the GV-F models generally attenuated the gACC compared to the prior gACC from the GP: more extreme gACCs were shifted closer to zero.
-% suspiciously so, the shift is greater the less uncertainty there is in the GV-F results. benign reading: more fitness data gives larger posterior shift. bad reading: false positives.
-% but luckily:
+The greater uncertainty for NS is not surprising, given that most of the gACC values were imputed in the GV-F analysis of NS.
+The GV-F models generally attenuated the gACC compared to the prior gACC extracted from the posteriors of the GP: the more extreme gACCs were shifted closer to zero (Supplementary Figure \ref{fig-bv_out_vs_in_gvf}).
 The permutation test for predicted male AS showed no evidence of inflated false positives.
 The false positive rates were $3.6\%$ and $5.6\%$ for the linear and quadratic coefficients, respectively, that is, nominal.
 
@@ -444,27 +451,70 @@ Or make into tables, uuuugh.}
 \section*{Discussion} 
 
 % P1: Summary of what we did
-Here, we employed two approaches to investigated two pathways through which an individual's recombination rate could impact fitness in a wild house sparrow population.
+Here, we employed two approaches to investigate two pathways through which an individual's recombination rate could impact fitness in a wild house sparrow population.
 In the first approach, we directly associated the ACCs of the gametes an individual inherited to that individual's fitness components (MP and PS models).
-We found inherited ACC to be related to ARS, and to a lesser degree NS.
-% \note{how?}
+We found ACCs inherited from both parents to be related to male ARS, and maternally inherited ACC to be related to female NS.
 In the second approach, we associated an individual's genetic value for ACCs to its fitness components (GV-F models).
 To overcome sampling biases inherent to the data ascertainment method, we used GP to predict ACC genetic value in non-sampled individuals.
-We found the genetic values to strongly imply balancing selection on recombination rate, but these results come with various caveats.
+Each fitness component strongly favored genetic values close to the population mean, which could result from stabilizing selection on recombination rate.
+
+\note{[Space left for Susan: discussion and/or speculation on biological interpretation of the fitness results.]}
+
+Our main methodological advance was the use of GP as a tool for imputation.
+In cases where more individuals are genotyped than phenotyped for a given heritable trait, this approach allows us to augment sample size or alleviate sampling biases.
+The method is reminiscent of uses of GP in breeding applications for selection on unexpressed traits \citep[\ie, the milk yield of a bull;][]{meuwissen2016genomic}.
+In wild quantitative genetics, applications could include any analyses where the covariate of interest is measured for high-fitness individuals, \eg, missing fraction problems \citep{mittell2024missing}.
+In the method, it is essential to propagate the uncertainty from the GP to the downstream fitness model.
+
+In GP, the genetic values estimated for phenotyped individuals attain more extreme values than the predicted (\ie, imputed) genetic values of non-phenotyped individuals (see $x$-axes in Supplementary Figure \ref{fig-bv_out_vs_in_gvf}).
+This behavior is expected, but was problematic in this analysis because having an ACC measurement is in itself a proxy for reproductive success, as each measurement corresponds to a genotyped offspring.
+Not accounting for the uncertainty in the gACC would therefore have produced a signal of disruptive selection by construction, \ie low fitness for intermediate gACC values.
+We indeed found a pattern of apparent disruptive selection in early iterations of GV-F models that did not account for uncertainty in gACC (not shown).
+By letting the predicted gACC vary according to their GP posterior uncertainty instead of holding them constant at their attenuated means, we avoided this artifact.
+That said, the uncertainty propagation is not without caveats.
+
+% Not true: % At the same time, phenotyped individuals with a low (but non-zero) number of measurements tended to have more extreme genetic values than phenotyped individuals with a high number of measurements, likely due to large variation in ACC in the gametes produced by the same individual.
+% So, the number of measurements of ACC per individual was related to the magnitude of genetic value for that individual in a non-monotonic way: \textit{zero} measurements gave low magnitudes, \textit{few} measurements gave high magnitudes, and \textit{many} measurements gave intermediate magnitudes.
+
+% \note{Note that same problem would occur if using ACC means as the phenotype: more extreme means for }
+
+Our uncertainty propagation in the GV-F models included a feedback mechanism, wherein the model updated both the gACC and its corresponding linear and quadratic regression coefficients each MCMC iteration.
+This model formulation is thus highly flexible, which made us wary of false positives in the GV-F models.
+This suspicion was heightened by the pattern that the models with the largest prior-posterior shift (Supplementary Figure \ref{fig-bv_out_vs_in_gvf}) were also the models that found the clearest quadratic effect on fitness (Figure \ref{fig-gv-f}).
+The benign reading of this pattern is that the models with the most phenotyped individuals simply carried more information on the latent breeding values, and were thus able to pick up the true signal.
+A problematic reading is that the feedback mechanism directly led to false positive results.
+Our permutation test lessened this worry, but we note that the permutations broke the associations between fitness and the number of ACC measurements per individual.
+If false positives were caused by the \textit{combination} of the feedback mechanism and the difference in distribution between gACCs of phenotyped vs non-phenotyped individuals, then our permutation test would be unable to show it.
+A more bespoke permutation test could involve permuting gACCs only within groups defined by the number of ACC measurements.
+Such a permutation would retain the group-differences in gACC, and would be able to detect whether these differences cause statistical artifacts under a null.
+
+The two-step approach with the GP posteriors determining the GV-F priors approximates a joint fit of GP and GV-F, which would have been computationally infeasible.
+The obvious alternative to our approach would be to use multiple imputation (MI).
+MI would involve generating $M$ realizations of the vector $\bm{g}$ from the posterior of the GP, and fitting $M$ GV-F models, each with $\bm{g}$ fixed at its value in that realization.
+Finally, the results from each of the $M$ GV-F models would be pooled \note(cite rubin).
+However, the quadratic term for $g_i$ in the GV-F models causes an incompatibility with imputation based on the GP models \citep{bartlett2015multiple}.
+A compatible MI would also require that the GP was fitted conditional on fitness.
+MI is thus not the straightforward modeling alternative it might seem.
+
+Complete-case analysis:
+male results are kept in the complete-case analysis.
+Which helps reassure since males have lower heritability % Other caveats: Low-to-medium genomic prediction accuracy. But: also low heritability, so the genetic values are not hugely informative about the phenotype
+Also also: the agreement between PGV-F and MP/PS.
+
+With the increasing promise of future availability of genotypes from wild populations, the possibility space for analysis widens.
+One such opening is using GP to do large-scale imputations of missing phenotypes, allowing us to tackle sample biases and missing fraction problems.
+The question of whether ACC affects fitness dovetailed with these methodological possibilities since the trait is heritable and only ascertained \textit{through} fitness.
+While we have shown how to handle imputation through GP, the challenge of how to correctly incorporate the imputed variable into downstream analyses proved to be surprisingly difficult.
+The complications were driven by the seemingly trivial requirement of a quadratic effect of the imputed covariate in the fitness models, as well as the differential structure of genetic values for phenotyped and non-phenotyped individuals.
+The question of what is the best way to incorporate the gACCs into the fitness models has yet to be fully explored, but our results were not falsified by a permutation test, and aligned with analyses which were not downstream of the GP.
+Thus, \note{[final punchy point about recombination, help Susan?]}.
 
 
-\begin{itemize}
-    \item Susan: discussion and/or speculation on biological interpretation of results
-    \item Kenneth: novel use of genomic prediction as a tool for imputation, challenges with measurement error
-    \item Challenges \begin{itemize}
-        \item Potential biases from GP (although the opposite of what we see)
-        \item Modelling the measurement error efficiently (feedback might be biased, and multiple imp. is slow)
-        \item Low-to-medium genomic prediction accuracy. But: also low heritability, so the genetic values are not hugely informative about the phenotype
-        \item a more bespoke permutation test could be beneficical.
-    \end{itemize}
-    \item other applications for this approach: missing fraction problems in general
-    \item Concluding remarks
-\end{itemize}
+Simulations
+- Would like to do a proper comparison of the feedback model with multiple imputation, and also a simulation study.
+- 
+
+
 
 \clearpage
 
@@ -486,14 +536,14 @@ Here we show the distribution of sex-specific fitness traits (Figure \ref{fig-fi
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figs/num_co_plot.png}
-    \caption{Distribution of ACCs per measured gamete. The distribution for gametes produced by females is shown in purple, and the distribution for gametes produced by males is shown in orange.}
+    \caption{Distribution of ACCs per measured gamete and individual-specific mean ACC. The distribution for gametes produced by females is shown in purple, and the distribution for gametes produced by males is shown in orange.}
     \label{fig-num_co}
 \end{figure}
 
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figs/num_co_meas_plot.png}
-    \caption{Distribution of individual-specific mean ACC. The distribution for gametes produced by females is shown in purple, and the distribution for gametes produced by males is shown in orange.}
+    \caption{Distribution of number of gametes per individual that were measured for ACC. Unmeasured individuals are not included. The distribution for gametes produced by females is shown in purple, and the distribution for gametes produced by males is shown in orange.}
     \label{fig-num_co_meas}
 \end{figure}
 
@@ -525,8 +575,8 @@ Here we show the distribution of sex-specific fitness traits (Figure \ref{fig-fi
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{figs/stan_gvf_bv_out_vs_in_plot_3x2.png}
-    \caption{Posterior vs prior means for genetic values gACC before and after fitting the GV-F models. The prior means are the posteriors of the GP models. Each dot corresponds to one individual. The blue line is a simple linear regression on the dots with an uncertainty too small to plot, and the black line is a diagonal. The first row (panels \textbf{A} and \textbf{B}) shows results for ARS, the second row (panels \textbf{C} and \textbf{D}) shows results for AS, and the third row (panels \textbf{E} and \textbf{F}) shows results for NS. Results for females and males are shown in the left and right columns, respectively.}
-    \label{fig-bv-out-vs-in-gvf}
+    \caption{Posterior versus prior means for genetic values gACC in the GV-F models. The prior means are the posterior means of the GP models. Each dot corresponds to one individual. Green dots are individuals with at least one ACC measurement, and gray dots are individuals with no measurements, \ie, where gACC was predicted/imputed. The black line is a diagonal. The first row (panels \textbf{A} and \textbf{B}) shows results for ARS, the second row (panels \textbf{C} and \textbf{D}) shows results for AS, and the third row (panels \textbf{E} and \textbf{F}) shows results for NS. Results for female and male fitness components are shown in the left and right columns, respectively.}
+    \label{fig-bv_out_vs_in_gvf}
 \end{figure}
 
 \begin{figure}
