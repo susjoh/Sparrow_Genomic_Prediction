@@ -1,0 +1,36 @@
+\begin{table*}[!hb]
+\centering
+\begingroup\scriptsize
+\ra{1.3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{ARS} & \multicolumn{2}{c}{AS} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Parameter & Female & Male & Female & Male \\
+\midrule
+\rowcolor{LightGray}$\alpha$ & $0.216$ & $0.283$ & $0.154$ & $0.912$ \\
+\rowcolor{LightGray} & $(0.071,\, 0.371)$ & $(0.114,\, 0.456)$ & $(-0.218,\, 0.493)$ & $(0.622,\, 1.187)$ \\
+$\gamma_\text{0}$ & $-1.88$ & $-1.36$ & - & - \\
+ & $(-2.26,\, -1.57)$ & $(-1.62,\, -1.16)$ &  &  \\
+\rowcolor{LightGray}$\beta_g$ & $0.0161$ & $0.0777$ & $-0.0263$ & $-0.0302$ \\
+\rowcolor{LightGray} & $(-0.0104,\, 0.0429)$ & $(-0.0740,\, 0.1968)$ & $(-0.0830,\, 0.0265)$ & $(-0.4665,\, 0.3409)$ \\
+$\beta_{g^2}$ & $0.00496$ & $-0.149$ & $-0.00933$ & $-0.775$ \\
+ & $(-0.00507,\, 0.01542)$ & $(-0.336,\, -0.010)$ & $(-0.04055,\, 0.01148)$ & $(-1.270,\, -0.337)$ \\
+\rowcolor{LightGray}$\beta_\text{age,1}$ & $-0.00868$ & $0.715$ & $-16.4$ & $-29.8$ \\
+\rowcolor{LightGray} & $(-2.38262,\, 2.32281)$ & $(-1.932,\, 3.190)$ & $(-38.0,\, -8.8)$ & $(-40.6,\, -22.3)$ \\
+$\beta_\text{age,2}$ & $-1.67$ & $-8.79$ & $2.78$ & $6.26$ \\
+ & $(-3.97,\, 0.61)$ & $(-11.62,\, -6.12)$ & $(-1.66,\, 7.57)$ & $(1.22,\, 11.44)$ \\
+\rowcolor{LightGray}$\beta_{F_\text{ROH}}$ & $-2.53$ & $-1.67$ & $0.275$ & $0.708$ \\
+\rowcolor{LightGray} & $(-4.15,\, -0.97)$ & $(-3.23,\, -0.10)$ & $(-2.755,\, 3.146)$ & $(-2.297,\, 3.817)$ \\
+$\sigma_\text{island}$ & $0.134$ & $0.121$ & $0.421$ & $0.131$ \\
+ & $(0.064,\, 0.262)$ & $(0.036,\, 0.240)$ & $(0.236,\, 0.765)$ & $(0.009,\, 0.315)$ \\
+\rowcolor{LightGray}$\sigma_\text{year}$ & $0.207$ & $0.232$ & $0.224$ & $0.295$ \\
+\rowcolor{LightGray} & $(0.142,\, 0.304)$ & $(0.162,\, 0.340)$ & $(0.123,\, 0.370)$ & $(0.173,\, 0.474)$ \\
+$\sigma_\text{ID}$ & $0.264$ & $0.282$ & $0.400$ & $0.157$ \\
+ & $(0.176,\, 0.338)$ & $(0.162,\, 0.367)$ & $(0.016,\, 1.104)$ & $(0.007,\, 0.618)$ \\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{Parameter estimates from the GV-F models for ARS and AS in the complete-case scenario. Posterior medians are given above a $95\%$ CI. All estimates are given on the latent scale. $\alpha$ is the intercept and $\beta_\text{age,i}$ is the coefficient for the $i^\text{th}$ polynomial basis for age.}
+\label{tab-gvf-ars-as}
+\end{table*}

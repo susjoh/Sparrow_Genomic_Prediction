@@ -68,6 +68,7 @@ tar_option_set(
 
 # Run the R scripts in the R/ folder with your custom functions:
 tar_source(files = "r/crossover_gp_inla_func.R")
+tar_source(files = "r/tbl_func.R")
 
 # Filepaths that might need to be changed
 
@@ -243,7 +244,13 @@ values_fitmod <- tibble(
                           "ppc_ars",
                           "ppc_surv",
                           "ppc_nest",
-                          "ppc_nest"))
+                          "ppc_nest")),
+  make_stan_tbl_strs = rlang::syms(c("make_stan_tbl_strs_ars_adult",
+                                     "make_stan_tbl_strs_surv_adult",
+                                     "make_stan_tbl_strs_ars_parent",
+                                     "make_stan_tbl_strs_surv_parent",
+                                     "make_stan_tbl_strs_nest",
+                                     "make_stan_tbl_strs_n2"))
 )
 
 fitmod_map <- tar_map(
@@ -437,6 +444,11 @@ fitmod_map <- tar_map(
     plot_bv_shift_vs_co_n(stats = stan_post_stats, dat = stan_data)
   ),
   tar_target(
+    stan_tbl_str,
+    make_stan_tbl_strs(stats = stan_post_stats),
+    deployment = "main"
+  ),
+  tar_target(
     stan_bv_shift_vs_co_n_plot_png,
     ggsave_path(paste0("figs/bv_figs/shift_",
                        trait_short, "_", model_label, "_", sex, ".png"),
@@ -508,6 +520,11 @@ fitmod_map <- tar_map(
   tar_target(
     stan_bv_out_vs_in_plot_cc,
     plot_bv_out_vs_in(stats = stan_post_stats_cc, dat = stan_data_cc)
+  ),
+  tar_target(
+    stan_tbl_str_cc,
+    make_stan_tbl_strs(stats = stan_post_stats_cc),
+    deployment = "main"
   ),
   tar_target(
     stan_bv_pred_marg_cc,
@@ -2245,5 +2262,39 @@ list(
                 width = 6.14,
                 height = 5.32,
                 device = "png")
+  ),
+  tar_target(
+    gvf_table_adult,
+    make_gvf_table_ars_as(path = "Tables/gvf_adult.tex",
+                          ars_f = stan_tbl_str_ars_adult_f,
+                          ars_m = stan_tbl_str_ars_adult_m,
+                          as_f = stan_tbl_str_surv_adult_f,
+                          as_m = stan_tbl_str_surv_adult_m),
+    deployment = "main"
+  ),
+  tar_target(
+    gvf_table_ns,
+    make_gvf_table_ns(path = "Tables/gvf_ns.tex",
+                      ns_f = stan_tbl_str_n2_f,
+                      ns_m = stan_tbl_str_n2_m),
+    deployment = "main"
+  ),
+  tar_target(
+    gvf_table_adult_cc,
+    make_gvf_table_ars_as(path = "Tables/gvf_adult_cc.tex",
+                          ars_f = stan_tbl_str_cc_ars_adult_f,
+                          ars_m = stan_tbl_str_cc_ars_adult_m,
+                          as_f = stan_tbl_str_cc_surv_adult_f,
+                          as_m = stan_tbl_str_cc_surv_adult_m,
+                          cc = TRUE),
+    deployment = "main"
+  ),
+  tar_target(
+    gvf_table_ns_cc,
+    make_gvf_table_ns(path = "Tables/gvf_ns_cc.tex",
+                      ns_f = stan_tbl_str_cc_n2_f,
+                      ns_m = stan_tbl_str_cc_n2_m,
+                      cc = TRUE),
+    deployment = "main"
   )
 )
