@@ -824,6 +824,12 @@ values_dirfit <- tibble(
   pred_marg_func_dirfit = rlang::syms(c("make_zip_preds_and_marg",
                                         "make_logit_preds_and_marg",
                                         "make_logit_preds_and_marg")),
+  make_dirfit_tbl_strs = rlang::syms(c("make_dirfit_tbl_strs_ars",
+                                       "make_dirfit_tbl_strs_as",
+                                       "make_dirfit_tbl_strs_ns")),
+  make_dirfit_parsum_tbl_strs = rlang::syms(c("make_dirfit_parsum_tbl_strs_ars",
+                                              "make_dirfit_parsum_tbl_strs_as",
+                                              "make_dirfit_parsum_tbl_strs_ns")),
   trait = c("annual reproductive success",
             "annual survival",
             "nestling survival"),
@@ -859,6 +865,14 @@ dirfit_map <- tar_map(
     dirfit_samps_parsum_func(model = direct_fitness_parsum,
                              data = fitness_data_dir,
                              eval_func = eval_func_parsum)
+  ),
+  tar_target(
+    dirfit_tbl_str,
+    make_dirfit_tbl_strs(samps = dirfit_samps)
+  ),
+  tar_target(
+    parsum_tbl_str,
+    make_dirfit_parsum_tbl_strs(samps = dirfit_samps_parsum)
   ),
   tar_target(
     dirfit_co_count_sire_pred_marg,
@@ -2296,5 +2310,41 @@ list(
                       ns_m = stan_tbl_str_cc_n2_m,
                       cc = TRUE),
     deployment = "main"
+  ),
+  tar_target(
+    dirfit_table_adult,
+    make_dirfit_table_ars_as(path = "Tables/dirfit_adult.tex",
+                             ars_f = dirfit_tbl_str_ars_f,
+                             ars_m = dirfit_tbl_str_ars_m,
+                             as_f = dirfit_tbl_str_as_f,
+                             as_m = dirfit_tbl_str_as_m),
+    deployment = "main"
+  ),
+  tar_target(
+    dirfit_table_ns,
+    make_dirfit_table_ns(path = "Tables/dirfit_ns.tex",
+                         ns_f = dirfit_tbl_str_ns_f,
+                         ns_m = dirfit_tbl_str_ns_m),
+    deployment = "main"
+  ),
+  tar_target(
+    parsum_table_adult,
+    make_dirfit_parsum_table_ars_as(path = "Tables/parsum_adult.tex",
+                                    ars_f = parsum_tbl_str_ars_f,
+                                    ars_m = parsum_tbl_str_ars_m,
+                                    as_f = parsum_tbl_str_as_f,
+                                    as_m = parsum_tbl_str_as_m),
+    deployment = "main"
+  ),
+  tar_target(
+    parsum_table_ns,
+    make_dirfit_parsum_table_ns(path = "Tables/parsum_ns.tex",
+                                ns_f = parsum_tbl_str_ns_f,
+                                ns_m = parsum_tbl_str_ns_m),
+    deployment = "main"
+  ),
+  tar_target(
+    gp_table,
+    make_gp_table(path = "Tables/gp.tex", f = co_gp_n2_f, m = co_gp_n2_m)
   )
 )

@@ -2892,7 +2892,7 @@ get_dirfit_samps_parsum_ns <- function(model, eval_func, data, n_samp = 4000) {
   for (name in names(hyperpar_samps)) {
     hyperpar_samps[[name]] <- hyperpar_samps[[name]]^(-1/2)
     names(hyperpar_samps)[names(hyperpar_samps) == name] <-
-      gsub("Precision for ([A-Za-z]+)_num", "sigma_\\1", x = name)
+      gsub("Precision for ([A-Za-z_]+)_num", "sigma_\\1", x = name)
   }
 
   c(lf_samps, hyperpar_samps)
