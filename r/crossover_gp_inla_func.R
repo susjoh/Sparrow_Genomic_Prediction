@@ -3183,7 +3183,7 @@ make_abs_bv_mean_vs_co_n_plot <- function(dat, n_bin = 7) {
     scale_x_discrete(labels = ax_lab) +
     theme_minimal(base_size = 13) +
     labs(x = "Number of ACC measurements (binned)",
-         y = "Absolute posterior mean of gACC from GP") +
+         y = expression("|"*hat(mu)[g]*"|")) +
     theme(panel.grid.major.x = element_blank(),
           panel.grid.minor.y = element_blank(),
           panel.border = element_rect(fill = NA, colour = "grey30"))
