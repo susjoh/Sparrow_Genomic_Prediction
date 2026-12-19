@@ -2450,15 +2450,23 @@ eval_func_ars <- function(..., ccs_mean, ccs_sd, ccd_mean, ccd_sd, aq1_mean,
       age_q1_scale * aq1_mean / aq1_sd -
       age_q2_scale * aq2_mean / aq2_sd -
       froh_scale * f_mean / f_sd,
+    alpha_std = Intercept,
     beta_co_count_sire = co_count_sire_scale / ccs_sd -
       `I(co_count_sire_scale^2)` * 2 * ccs_mean / ccs_sd^2,
+    beta_co_count_sire_std = co_count_sire_scale,
     beta_co_count_sire2 = `I(co_count_sire_scale^2)` / ccs_sd^2,
+    beta_co_count_sire2_std = `I(co_count_sire_scale^2)`,
     beta_co_count_dam = co_count_dam_scale / ccd_sd -
       `I(co_count_dam_scale^2)` * 2 * ccd_mean / ccd_sd^2,
+    beta_co_count_dam_std = co_count_dam_scale,
     beta_co_count_dam2 = `I(co_count_dam_scale^2)` / ccd_sd^2,
+    beta_co_count_dam2_std = `I(co_count_dam_scale^2)`,
     beta_age_q1 = age_q1_scale / aq1_sd,
+    beta_age_q1_std = age_q1_scale,
     beta_age_q2 = age_q2_scale / aq2_sd,
+    beta_age_q2_std = age_q2_scale,
     beta_f = froh_scale / f_sd,
+    beta_f_std = froh_scale,
     alpha_zi = qlogis(theta[1]), # THIS THETA IS THE PROBABILITY SINCE INTERN != TRUE
     ye. = y_num,
     ll. = ll_num)
@@ -2474,15 +2482,23 @@ eval_func_as <- function(..., ccs_mean, ccs_sd, ccd_mean, ccd_sd, aq1_mean,
       age_q1_scale * aq1_mean / aq1_sd -
       age_q2_scale * aq2_mean / aq2_sd -
       froh_scale * f_mean / f_sd,
+    alpha_std = Intercept,
     beta_co_count_sire = co_count_sire_scale / ccs_sd -
       `I(co_count_sire_scale^2)` * 2 * ccs_mean / ccs_sd^2,
+    beta_co_count_sire_std = co_count_sire_scale,
     beta_co_count_sire2 = `I(co_count_sire_scale^2)` / ccs_sd^2,
+    beta_co_count_sire2_std = `I(co_count_sire_scale^2)`,
     beta_co_count_dam = co_count_dam_scale / ccd_sd -
       `I(co_count_dam_scale^2)` * 2 * ccd_mean / ccd_sd^2,
+    beta_co_count_dam_std = co_count_dam_scale,
     beta_co_count_dam2 = `I(co_count_dam_scale^2)` / ccd_sd^2,
+    beta_co_count_dam2_std = `I(co_count_dam_scale^2)`,
     beta_age_q1 = age_q1_scale / aq1_sd,
+    beta_age_q1_std = age_q1_scale,
     beta_age_q2 = age_q2_scale / aq2_sd,
+    beta_age_q2_std = age_q2_scale,
     beta_f = froh_scale / f_sd,
+    beta_f_std = froh_scale,
     ye. = y_num,
     ll. = ll_num)
 }
@@ -2587,17 +2603,26 @@ eval_func_ns <- function(..., ccs_mean, ccs_sd, ccd_mean, ccd_sd, f_mean, f_sd,
       `I(hatch_doy_scale^2)` * (hd_mean / hd_sd)^2 -
       froh_scale * f_mean / f_sd -
       first_dna_age_scale * fda_mean / fda_sd,
+    alpha_std = Intercept,
     beta_co_count_sire = co_count_sire_scale / ccs_sd -
       `I(co_count_sire_scale^2)` * 2 * ccs_mean / ccs_sd^2,
+    beta_co_count_sire_std = co_count_sire_scale,
     beta_co_count_sire2 = `I(co_count_sire_scale^2)` / ccs_sd^2,
+    beta_co_count_sire2_std = `I(co_count_sire_scale^2)`,
     beta_co_count_dam = co_count_dam_scale / ccd_sd -
       `I(co_count_dam_scale^2)` * 2 * ccd_mean / ccd_sd^2,
+    beta_co_count_dam_std = co_count_dam_scale,
     beta_co_count_dam2 = `I(co_count_dam_scale^2)` / ccd_sd^2,
+    beta_co_count_dam2_std = `I(co_count_dam_scale^2)`,
     beta_f = froh_scale / f_sd,
+    beta_f_std = froh_scale,
     beta_hatch_doy = hatch_doy_scale / hd_sd -
       `I(hatch_doy_scale^2)` * 2 * hd_mean / hd_sd^2,
+    beta_hatch_doy_std = hatch_doy_scale,
     beta_hatch_doy2 = `I(hatch_doy_scale^2)` / hd_sd^2,
+    beta_hatch_doy2_std = `I(hatch_doy_scale^2)`,
     beta_first_dna_age = first_dna_age_scale / fda_sd,
+    beta_first_dna_age_std = first_dna_age_scale,
     hy. = hy_num,
     hi. = hi_num)
 }
@@ -2729,12 +2754,18 @@ eval_func_parsum_ars <- function(..., ccps_mean, ccps_sd, aq1_mean, aq1_sd,
       age_q1_scale * aq1_mean / aq1_sd -
       age_q2_scale * aq2_mean / aq2_sd -
       froh_scale * f_mean / f_sd,
+    alpha_std = Intercept,
     beta_co_count_parsum = co_count_parsum_scale / ccps_sd -
       `I(co_count_parsum_scale^2)` * 2 * ccps_mean / ccps_sd^2,
+    beta_co_count_parsum_std = co_count_parsum_scale,
     beta_co_count_parsum2 = `I(co_count_parsum_scale^2)` / ccps_sd^2,
+    beta_co_count_parsum2_std = `I(co_count_parsum_scale^2)`,
     beta_age_q1 = age_q1_scale / aq1_sd,
+    beta_age_q1_std = age_q1_scale,
     beta_age_q2 = age_q2_scale / aq2_sd,
+    beta_age_q2_std = age_q2_scale,
     beta_f = froh_scale / f_sd,
+    beta_f_std = froh_scale,
     alpha_zi = qlogis(theta[1]), # THIS THETA IS THE PROBABILITY SINCE INTERN != TRUE
     ye. = y_num,
     ll. = ll_num)
@@ -2748,12 +2779,18 @@ eval_func_parsum_as <- function(..., ccps_mean, ccps_sd, aq1_mean, aq1_sd,
       age_q1_scale * aq1_mean / aq1_sd -
       age_q2_scale * aq2_mean / aq2_sd -
       froh_scale * f_mean / f_sd,
+    alpha_std = Intercept,
     beta_co_count_parsum = co_count_parsum_scale / ccps_sd -
       `I(co_count_parsum_scale^2)` * 2 * ccps_mean / ccps_sd^2,
+    beta_co_count_parsum_std = co_count_parsum_scale,
     beta_co_count_parsum2 = `I(co_count_parsum_scale^2)` / ccps_sd^2,
+    beta_co_count_parsum2_std = `I(co_count_parsum_scale^2)`,
     beta_age_q1 = age_q1_scale / aq1_sd,
+    beta_age_q1_std = age_q1_scale,
     beta_age_q2 = age_q2_scale / aq2_sd,
+    beta_age_q2_std = age_q2_scale,
     beta_f = froh_scale / f_sd,
+    beta_f_std = froh_scale,
     ye. = y_num,
     ll. = ll_num)
 }
@@ -2850,14 +2887,21 @@ eval_func_parsum_ns <- function(..., ccps_mean, ccps_sd, f_mean, f_sd, hd_mean,
       `I(hatch_doy_scale^2)` * (hd_mean / hd_sd)^2 -
       froh_scale * f_mean / f_sd -
       first_dna_age_scale * fda_mean / fda_sd,
+    alpha_std = Intercept,
     beta_co_count_parsum = co_count_parsum_scale / ccps_sd -
       `I(co_count_parsum_scale^2)` * 2 * ccps_mean / ccps_sd^2,
+    beta_co_count_parsum_std = co_count_parsum_scale,
     beta_co_count_parsum2 = `I(co_count_parsum_scale^2)` / ccps_sd^2,
+    beta_co_count_parsum2_std = `I(co_count_parsum_scale^2)`,
     beta_f = froh_scale / f_sd,
+    beta_f_std = froh_scale,
     beta_hatch_doy = hatch_doy_scale / hd_sd -
       `I(hatch_doy_scale^2)` * 2 * hd_mean / hd_sd^2,
+    beta_hatch_doy_std = hatch_doy_scale,
     beta_hatch_doy2 = `I(hatch_doy_scale^2)` / hd_sd^2,
+    beta_hatch_doy2_std = `I(hatch_doy_scale^2)`,
     beta_first_dna_age = first_dna_age_scale / fda_sd,
+    beta_first_dna_age_std = first_dna_age_scale,
     hy. = hy_num,
     hi. = hi_num)
 }
