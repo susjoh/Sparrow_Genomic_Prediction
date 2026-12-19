@@ -2459,7 +2459,7 @@ eval_func_ars <- function(..., ccs_mean, ccs_sd, ccd_mean, ccd_sd, aq1_mean,
     beta_age_q1 = age_q1_scale / aq1_sd,
     beta_age_q2 = age_q2_scale / aq2_sd,
     beta_f = froh_scale / f_sd,
-    alpha_zi = theta[1],
+    alpha_zi = qlogis(theta[1]), # THIS THETA IS THE PROBABILITY SINCE INTERN != TRUE
     ye. = y_num,
     ll. = ll_num)
 }
@@ -2522,7 +2522,8 @@ get_dirfit_samps_ars_as <- function(model, eval_func, data, n_samp = 4000) {
       hyperpar_samps[[name]] <- hyperpar_samps[[name]]^(-1/2)
       new_name <- gsub("Precision for ([A-Za-z]+)_num", "sigma_\\1", x = name)
     } else {
-      # zero-inflation (already on linpred scale)
+      # zero-inflation PROBABILITY
+      hyperpar_samps[[name]] <- qlogis(hyperpar_samps[[name]])
       new_name <- "alpha_zi_smooth"
     }
     names(hyperpar_samps)[names(hyperpar_samps) == name] <- new_name
@@ -2734,7 +2735,7 @@ eval_func_parsum_ars <- function(..., ccps_mean, ccps_sd, aq1_mean, aq1_sd,
     beta_age_q1 = age_q1_scale / aq1_sd,
     beta_age_q2 = age_q2_scale / aq2_sd,
     beta_f = froh_scale / f_sd,
-    alpha_zi = theta[1],
+    alpha_zi = qlogis(theta[1]), # THIS THETA IS THE PROBABILITY SINCE INTERN != TRUE
     ye. = y_num,
     ll. = ll_num)
 }
@@ -2789,7 +2790,8 @@ get_dirfit_samps_parsum_ars_as <- function(model, eval_func, data, n_samp = 4000
       hyperpar_samps[[name]] <- hyperpar_samps[[name]]^(-1/2)
       new_name <- gsub("Precision for ([A-Za-z]+)_num", "sigma_\\1", x = name)
     } else {
-      # zero-inflation (already on linpred scale)
+      # zero-inflation PROBABILITY
+      hyperpar_samps[[name]] <- qlogis(hyperpar_samps[[name]])
       new_name <- "alpha_zi_smooth"
     }
     names(hyperpar_samps)[names(hyperpar_samps) == name] <- new_name
